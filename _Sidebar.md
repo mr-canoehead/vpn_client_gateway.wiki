@@ -1,6 +1,6 @@
 [**Home**](https://github.com/mr-canoehead/vpn_client_gateway/wiki)
 
-[**Installation Guide**](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Installing-the-operating-system)
+**Installation Guide**
 + [Part 1: Installing the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Installing-the-operating-system)
  + [Prepare the SD card](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Installing-the-operating-system#prepare-the-sd-card)
  + [Perform initial setup](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Installing-the-operating-system#perform-initial-setup)
@@ -19,3 +19,8 @@
  + [Add www-data user permissions](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-3:-Install-web-server,-php,-and-web-page-files#add-www-data-user-permissions)
  + [Install VPN gateway management web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-3:-Install-web-server,-php,-and-web-page-files#install-vpn-gateway-management-web-page-files)
 + [Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
+
+**Additional Information**
+ + [Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules)
+ + [Configuring the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
+ + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
