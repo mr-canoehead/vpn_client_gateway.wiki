@@ -83,5 +83,8 @@ Extract the vpn_client_gw_www.tar.gz file to /var/www:
 That concludes the installation process, you should now be able to access the VPN client gateway management page by accessing the url http://10.1.2.50 (replacing the IP address with the address of your Pi). You should see the following web page:
 
 ![](https://cloud.githubusercontent.com/assets/10369989/6771309/3a1ce5be-d099-11e4-9d7f-8817893a3caf.png)
+
+*Note: the list of vpn servers can be customized, please refer to [Additional Information: Modifying the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
+
 <hr>
 [Proceed to Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
