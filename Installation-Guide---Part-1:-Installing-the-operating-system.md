@@ -1,0 +1,112 @@
+<h2>Prepare the SD card</h2>
+The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian image; links are provided at the following website:
+
+[http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
+
+Now we’ll write the disk image to the SD card. There are several tools that can be used to do this, e.g. flashnull and Win32DiskImager for Windows. This guide covers using the Linux <b>dd</b> utility. Care must be taken when using <b>dd</b> as it will overwrite any data on the target disk. You could potentially wipe out the data on your PC's hard drive. For additional guides on preparing SD cards for the Pi, visit the following web page:
+
+[http://www.raspberrypi.org/documentation/installation/installing-images/](http://www.raspberrypi.org/documentation/installation/installing-images/)
+
+*Note: the following operations will overwrite any data stored on the SD card.
+
+First, find the disk name of the SD card on your PC:
+
+1. run the <b>fdisk</b> command. Observe the disk names displayed, e.g. /dev/sda, /dev/sdb, /dev/sdc etc.: <br>
+<code>sudo fdisk -l</code>
+
+2. insert the SD card in your PC flash reader/writer, and run the <b>fdisk</b> command again. The SD
+card will now appear with a disk name, e.g. /dev/sdd
+
+3. Unmount the SD card if needed (it may have been auto-mounted). Example:<br>
+<code>umount /dev/sdd1 /dev/sdd2</code>
+
+Now write the Raspbian image to the SD card:
+
+<code>sudo dd bs=4M if=2015-02-16-raspbian-wheezy.img of=/dev/sdd</code>
+
+If the write fails, try using a 1M block size. This will take significantly longer:
+
+<code>sudo dd bs=1M if=2015-02-16-raspbian-wheezy.img of=/dev/sdd</code>
+
+This operation will take several minutes to complete.
+
+<h2>Perform initial setup</h2>
+
+Now that the SD card has been prepared, we'll boot up the Pi and perform the initial OS configuration:
+1. connect the HDMI cable, Ethernet cable, and USB keyboard to the Pi.
+2. insert the SD card into the slot on the Pi.
+3. connect the 5v power supply.
+
+*Note: the HDMI cable must be connected before booting the Pi, otherwise the display will remain
+blank until the next reboot.
+
+The Pi will boot and then automatically run the Raspbian setup utility. Perform the following actions:
++ Expand filesystem
++ Change user password
++ Enable boot to command line
++ Advanced Settings
+	+ A2 - set hostname
+	+ A3 - Memory split (leave at default 64)
+	+ A4 - enable SSH
+
+Select <b>Finish &#x279e; Reboot</b> to complete the initial configuration and reboot the Pi.
+
+<h2>Configure network</h2>
+At the login prompt, log in using the username ‘pi’ and the password you entered in the setup utility. Use the <b>ifconfig</b> command to view the Pi's IP address:
+
+<code>ifconfig eth0</code>
+
+You can now log in to your Pi via ssh from your desktop PC, e.g.:
+
+<code>ssh -l pi 10.1.2.50</code>
+
+<h3>Assign a static IP address</h3>
+Edit the file /etc/network/interfaces:
+
+<code>sudo nano /etc/network/interfaces</code>
+
+Here is an example /etc/network/interfaces with static IP:
+```
+auto lo
+iface lo inet loopback
+iface eth0 inet static
+address 10.1.2.50
+netmask 255.255.255.0
+network 10.1.2.0
+broadcast 10.1.2.255
+gateway 10.1.2.1
+allow-hotplug wlan0
+iface wlan0 inet manual
+wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
+iface default inet dhcp
+```
+
+*Note: modify the settings to match your network.
+
+<h3>Modify DNS settings</h3>
+Edit the file /etc/resolv.conf. Set the nameservers to the loopback address and 8.8.8.8 (google’s DNS
+server). We'll install the dnsmasq DNS forwarder in the next section of this guide.
+
+<code>sudo nano /etc/resolv.conf</code>
+
+The file should look like this:
+```
+nameserver 127.0.0.1
+nameserver 8.8.8.8
+```
+Reboot the Pi:
+
+<code>sudo reboot</code>
+
+After the Pi has rebooted, verify that the static IP address is being used.
+
+*Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.
+
+<h2>Update Raspbian</h2>
+Run the following commands to update the Raspbian OS and supporting software to the latest release:
+
+<code>sudo apt-get update</code>
+
+<code>sudo apt-get upgrade</code>
+
+The upgrade operation will take several minutes to complete
