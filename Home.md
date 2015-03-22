@@ -22,3 +22,5 @@ scope of this guide.
 + Private Internet Access VPN account
 + 8GB (suggested minimum) SD card
 + Raspbian operating system image
+
+[Proceed to the Installation Guide - Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Installing-the-operating-system)
