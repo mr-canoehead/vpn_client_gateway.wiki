@@ -133,7 +133,7 @@ Install iptables-persistent:
 During the installation, the program will prompt you to save the current iptables rules (ipV4 and ipV6).
 Acknowledge both prompts. The iptables rules are now saved and will be re-loaded at boot time.
 
-Refer to Appendix A for further information on the iptables rules.
+For additional information iptables, refer to [Additional Information: Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules).
 
 <h2>Enable IP forwarding</h2>
 <code>sudo nano /etc/sysctl.conf</code>
