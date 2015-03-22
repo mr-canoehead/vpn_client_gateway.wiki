@@ -1,4 +1,3 @@
-<h1>Introduction</h1>
 Most VPN service providers offer several servers to connect to around the world. When I first started
 using a VPN, I configured OpenVPN on my main home network router. To change which VPN server I
 was connecting to, I'd edit the OpenVPN server setting on the router admin page and restart the service.
