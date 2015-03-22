@@ -54,7 +54,7 @@ http://10.1.2.50/phpinfo.php
 of course changing the IP address to the address of your Pi.
 The web page should update and display the php system info, similar to this:
 
-<h1>*** INSERT LINK TO PHPINFO SCREENSHOT ***</h1>
+![](https://cloud.githubusercontent.com/assets/10369989/6771304/21e46f26-d099-11e4-83fe-ae6b70b97932.png)
 
 
 <h2>Add www-data user permissions</h2>
