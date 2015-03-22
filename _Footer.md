@@ -1,1 +1,0 @@
-[Continue to Part 2](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services)
