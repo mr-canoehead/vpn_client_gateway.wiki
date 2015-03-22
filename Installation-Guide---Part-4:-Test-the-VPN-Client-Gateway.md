@@ -5,7 +5,7 @@ Open a browser and access the following URL:
 
 Review the location information table, in particular the Country and Region/City values. They should show that you are connecting from the U.S.. Here is a sample from my setup:
 
-<h1>*** INSERT LINK TO IP2LOCATION SCREENSHOT ***</h1>
+![](https://cloud.githubusercontent.com/assets/10369989/6771310/494ae428-d099-11e4-86f4-35837f10e7f6.png)
 
 Select a new VPN server and then refresh the ip2location.com page. The page should update to display your new IP geo-location.
 
