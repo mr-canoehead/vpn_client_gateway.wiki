@@ -142,3 +142,5 @@ Uncomment the following setting:
 ```
 net.ipv4.ip_forward = 1
 ```
+<hr>
+[Proceed to Part 3: Install web server, php, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-3:-Install-web-server,-php,-and-web-page-files)
