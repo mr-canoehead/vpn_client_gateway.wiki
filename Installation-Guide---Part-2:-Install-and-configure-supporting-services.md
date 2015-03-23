@@ -6,7 +6,7 @@ The DNS forwarder will accept DNS requests from clients and forward them to real
 
 <code>sudo apt-get install dnsmasq</code>
 
-Edit /etc/dnsmasq.conf. Uncomment the domain-needed and bogus-priv settings:
+Edit /etc/dnsmasq.conf:
 
 <code>sudo nano /etc/dnsmasq.conf</code>
 
