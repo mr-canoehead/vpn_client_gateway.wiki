@@ -7,7 +7,7 @@ Now we’ll write the disk image to the SD card. There are several tools that ca
 
 [http://www.raspberrypi.org/documentation/installation/installing-images/](http://www.raspberrypi.org/documentation/installation/installing-images/)
 
-*Note: the following operations will overwrite any data stored on the SD card.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> The following operations will overwrite any data stored on the SD card.
 
 First, find the disk name of the SD card on your PC:
 
