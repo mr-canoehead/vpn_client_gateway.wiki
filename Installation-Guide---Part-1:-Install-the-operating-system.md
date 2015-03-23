@@ -33,8 +33,11 @@ This operation will take several minutes to complete.
 <h2>Perform initial setup</h2>
 
 Now that the SD card has been prepared, we'll boot up the Pi and perform the initial OS configuration:
+
 1. connect the HDMI cable, Ethernet cable, and USB keyboard to the Pi.
+
 2. insert the SD card into the slot on the Pi.
+
 3. connect the 5v power supply.
 
 *Note: the HDMI cable must be connected before booting the Pi, otherwise the display will remain
