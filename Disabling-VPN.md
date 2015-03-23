@@ -5,9 +5,9 @@ I live in Canada. Let's say that when watching Canadian media, I want that traff
 
 ```
 <vpnserver> 
-	<servername>none</servername> 
-     <countryname>Canada</countryname> 
-     <regionname>no VPN</regionname> 
+    <servername>none</servername> 
+    <countryname>Canada</countryname> 
+    <regionname>no VPN</regionname> 
 </vpnserver> 
 ```
 *Note that the servername <b>none</b> is a special keyword that tells the VPN Client Gateway to stop the VPN service and forward traffic via your normal ISP connection.
