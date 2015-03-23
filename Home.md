@@ -23,4 +23,4 @@ scope of this guide.
 + 8GB (suggested minimum) SD card
 + Raspbian operating system image
 
-[Proceed to the Installation Guide - Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system)
+[Proceed to the Installation Guide](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide)
