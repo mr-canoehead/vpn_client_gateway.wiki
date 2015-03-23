@@ -35,7 +35,7 @@ Install openvpn:
 
 Download the openvpn configuration files from the Private Internet Access site:
 
-<code>wget --no-check-certificate https://www.privateinternetaccess.com/openvpn/openvpn.zip</code>
+```wget --no-check-certificate https://www.privateinternetaccess.com/openvpn/openvpn.zip```
 
 Extract the files in the pi user's home folder:
 
