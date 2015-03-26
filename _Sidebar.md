@@ -30,4 +30,5 @@
  + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
 
 **Media Streamer Usage Notes:**
++ [Apple TV](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Apple-TV-notes)
 + [Chromecast](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Chromecast-notes)
