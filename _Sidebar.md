@@ -28,3 +28,6 @@
  + [Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules)
  + [Configuring the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
  + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
+
+**Media Streamer Usage Notes:**
++ [Chromecast](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Chromecast-notes)
