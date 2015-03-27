@@ -27,6 +27,14 @@ When either device makes a dhcp request, the standard DNS and router values are 
 Using a USB wifi adapter, you could configure the Pi as an access point to provide a wireless network for the Chromecast and the casting device. Note that many USB wifi adapters do not support access point mode on the Raspberry Pi. This method would require changes to the network configuration and firewall rules supplied with the project files.
 
 <h2>Keeping the Chromecast and casting device in sync</h2>
+The Chromecast and casting device need to be viewing the same media content library. To keep them in sync, use the following procedure to switch VPN servers:
+
+1. Stop casting in the media app on the casting device
+2. Close the media app on the casting device (on Android devices, click the 'Recent apps' button on the navigation bar and swipe the app left or right)
+3. Reboot the Chromecast (if it's not on the 'home' screen)
+4. Use the management web page to select a new VPN server
+5. Start the media app on the casting device and start casting.
+
 If the Chromecast and casting device are out of sync with respect to which media library they are streaming from, you'll get an error message on the TV: 
 
 <b>We're having trouble playing this title at the moment. Please try again later or select a different
@@ -34,14 +42,8 @@ title.</b>
 
 To fix this issue, do the following:
 
-1. Close the media app on the casting device (actually exit the app, don't just switch to the home screen)
+1. Close the media app on the casting device
 2. Reboot the Chromecast using the Chromecast app on the casting device
 3. Start the media app on the casting device and try casting again.
 
-To avoid getting out of sync, use the following procedure for switching VPN servers
 
-1. Stop casting in the media app
-2. Close the media app on the casting device
-3. Reboot the Chromecast (if it's not on the 'home' screen)
-4. Use the management web page to select a new VPN server
-5. Start the media app on the casting device and start casting.
