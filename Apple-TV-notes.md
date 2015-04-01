@@ -25,6 +25,6 @@ If you try to play a movie/TV show and get an error such as "Currently not avail
 
 <b>Settings&#10142;General&#10142;Restart</b>
 
-
+If the error still persists, unplug the Apple TV and plug it back in again.
 
 
