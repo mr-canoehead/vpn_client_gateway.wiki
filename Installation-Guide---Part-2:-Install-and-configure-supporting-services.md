@@ -26,6 +26,10 @@ Uncomment the ‘interface’ setting, set it to eth0:
 # Repeat the line for more than one interface.
 interface=eth0
 ```
+To pick up the changes, restart the dnsmasq service:
+
+`sudo service dnsmasq restart`
+
 <h2>Install openvpn</h2>
 For this project, we'll use openvpn to provide virtual private network connections. This guide assumes the use of the Private Internet Access VPN service.
 
@@ -142,5 +146,8 @@ Uncomment the following setting:
 ```
 net.ipv4.ip_forward = 1
 ```
+To enable the change, run the following command:
+
+`sysctl -p /etc/sysctl.conf`
 <hr>
 [Proceed to Part 3: Install web server, php, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-3:-Install-web-server,-php,-and-web-page-files)
