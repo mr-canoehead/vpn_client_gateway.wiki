@@ -72,9 +72,9 @@ dev tun0
 proto udp
 remote us-west.privateinternetaccess.com 1194
 resolv-retry infinite
+keepalive 10 60
 nobind
 persist-key
-persist-tun
 redirect-gateway
 ca ca.crt
 tls-client
