@@ -67,7 +67,7 @@ Edit the configuration file:
 
 `sudo nano /etc/transmission-daemon/settings.json`
 
-Transmission uses a whitelist to control which devices can connect to it. You can add individual IP addresses or address ranges to the list. I took the lazy approach and just turned off whitelisting:
+Transmission uses a whitelist to control which devices can connect to it. You can add individual IP addresses or address ranges to the list. I disabled whitelisting:
 
 `"rpc-whitelist-enabled": false,`
 
