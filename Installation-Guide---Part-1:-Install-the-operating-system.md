@@ -87,15 +87,15 @@ iface default inet dhcp
 *Note: modify the settings to match your network.
 
 <h3>Modify DNS settings</h3>
-Edit the file /etc/resolv.conf. Set the nameservers to the loopback address and 8.8.8.8 (google’s DNS
-server). We'll install the dnsmasq DNS forwarder in the next section of this guide.
+Edit the file /etc/resolv.conf. Set the nameservers to 8.8.8.8 and 8.8.4.4 (Google’s DNS
+servers). We'll install the <b>dnsmasq</b> DNS forwarder in the next section of this guide.
 
 <code>sudo nano /etc/resolv.conf</code>
 
 The file should look like this:
 ```
-nameserver 127.0.0.1
 nameserver 8.8.8.8
+nameserver 8.8.4.4
 ```
 Reboot the Pi:
 
