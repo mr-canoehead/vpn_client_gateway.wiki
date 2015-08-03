@@ -15,6 +15,6 @@ As an example, if we change \<basicvpnservers\> to this:
         <servername>us-california.privateinternetaccess.com</servername> 
 </basicvpnservers>
 ```
-the management web page looks like this:
+the management web page now looks like this:
 
 ![](https://cloud.githubusercontent.com/assets/10369989/6771635/d36e2a14-d0a0-11e4-9933-c47b9e2fe972.png)
