@@ -106,7 +106,7 @@ following command:
 Any openvpn connection errors will be shown.
 
 <h2>Configure logrotate</h2>
-To prevent log files from eating up disk space, we'll use logrotate. This service comes pre-installed in the Raspbian build. Edit the logrotate configuration file:
+To prevent log files from eating up disk space, we'll use <b>logrotate</b>. This service comes pre-installed in the Raspbian build. Edit the logrotate configuration file:
 
 `sudo nano /etc/logrotate.conf`
 
@@ -128,7 +128,7 @@ Run the script to load the rules:
 
 `sudo ./vpn_client_gw_script.fw`
 
-To save these rules so that they reload at boot time, we'll use the iptables-persistent utility.
+To save these rules so that they reload at boot time, we'll use the <b>iptables-persistent</b> utility.
 
 Install iptables-persistent:
 
@@ -137,7 +137,7 @@ Install iptables-persistent:
 During the installation, the program will prompt you to save the current iptables rules (ipV4 and ipV6).
 Acknowledge both prompts. The iptables rules are now saved and will be re-loaded at boot time.
 
-For additional information iptables, refer to [Additional Information: Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules).
+For additional information on iptables, refer to [Additional Information: Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules).
 
 <h2>Enable IP forwarding</h2>
 `sudo nano /etc/sysctl.conf`
