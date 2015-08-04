@@ -1,6 +1,6 @@
 [**Home**](https://github.com/mr-canoehead/vpn_client_gateway/wiki)
 
-**Installation Guide:**
+[**Installation Guide:**](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide)
 
 [Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system)
  + [Prepare the SD card](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#prepare-the-sd-card)
