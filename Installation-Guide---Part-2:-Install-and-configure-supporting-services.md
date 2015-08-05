@@ -10,7 +10,7 @@ Edit /etc/dnsmasq.conf:
 
 `sudo nano /etc/dnsmasq.conf`
 
-Uncomment the domain-needed and bogus-priv settings:
+Uncomment the 'domain-needed' and 'bogus-priv' settings:
 
 ```
 # Never forward plain names (without a dot or domain part)
@@ -18,6 +18,25 @@ domain-needed
 # Never forward addresses in the non-routed address spaces.
 bogus-priv
 ```
+
+Uncomment the 'no-resolv' setting:
+```
+# If you don't want dnsmasq to read /etc/resolv.conf or any other
+# file, getting its servers from this file instead (see below), then
+# uncomment this.
+no-resolv
+```
+
+Add Google's DNS servers 8.8.8.8 and 8.8.4.4:
+```
+# Add other name servers here, with domain specs if they are for
+# non-public domains.
+#server=/localnet/192.168.0.1
+server=8.8.8.8
+server=8.8.4.4
+```
+
+
 Uncomment the ‘interface’ setting, set it to eth0:
 ```
 # If you want dnsmasq to listen for DHCP and DNS requests only on
@@ -26,7 +45,8 @@ Uncomment the ‘interface’ setting, set it to eth0:
 # Repeat the line for more than one interface.
 interface=eth0
 ```
-To pick up the changes, restart the dnsmasq service:
+
+Save the file. To pick up the changes, restart the dnsmasq service:
 
 `sudo service dnsmasq restart`
 
