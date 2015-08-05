@@ -22,11 +22,11 @@ card will now appear with a disk name, e.g. /dev/sdd
 
 Now write the Raspbian image to the SD card:
 
-<code>sudo dd bs=4M if=2015-02-16-raspbian-wheezy.img of=/dev/sdd</code>
+<code>sudo dd bs=4M if=2015-05-05-raspbian-wheezy.img of=/dev/sdd</code>
 
 If the write fails, try using a 1M block size. This will take significantly longer:
 
-<code>sudo dd bs=1M if=2015-02-16-raspbian-wheezy.img of=/dev/sdd</code>
+<code>sudo dd bs=1M if=2015-05-05-raspbian-wheezy.img of=/dev/sdd</code>
 
 This operation will take several minutes to complete.
 
@@ -72,31 +72,17 @@ Here is an example /etc/network/interfaces with static IP:
 ```
 auto lo
 iface lo inet loopback
+
+auto eth0
+allow-hotplug eth0
 iface eth0 inet static
-address 10.1.2.50
-netmask 255.255.255.0
-network 10.1.2.0
-broadcast 10.1.2.255
-gateway 10.1.2.1
-allow-hotplug wlan0
-iface wlan0 inet manual
-wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
-iface default inet dhcp
+        address 10.1.2.50
+        netmask 255.255.255.0
+        gateway 10.1.2.1
 ```
 
 *Note: modify the settings to match your network.
 
-<h3>Modify DNS settings</h3>
-Edit the file /etc/resolv.conf. Set the nameservers to 8.8.8.8 and 8.8.4.4 (Google’s DNS
-servers). We'll install the <b>dnsmasq</b> DNS forwarder in the next section of this guide.
-
-<code>sudo nano /etc/resolv.conf</code>
-
-The file should look like this:
-```
-nameserver 8.8.8.8
-nameserver 8.8.4.4
-```
 Reboot the Pi:
 
 <code>sudo reboot</code>
