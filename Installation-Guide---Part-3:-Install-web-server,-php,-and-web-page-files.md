@@ -35,7 +35,7 @@ Add the pi user to the www-data group:
 
 Now log out and log back in to pick up the group permissions.
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: if you don't log out and log back in to pick up the new group permissions, you'll get errors in subsequent operations.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: if you don't log out and log back in to pick up the new group permissions, you'll encounter errors in subsequent operations.
 
 <h2>Test web server and php installation</h2>
 To test the lighttpd and php installation, we'll create a simple php script that displays the php system info:
