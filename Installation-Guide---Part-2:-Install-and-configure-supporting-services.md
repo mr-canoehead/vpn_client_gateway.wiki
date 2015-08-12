@@ -106,13 +106,9 @@ reneg-sec 0
 crl-verify crl.pem
 ```
 
-Copy this file to a template (the template will be used by the VPN switcher script):
+Change ownership of the openvpn configuration file:
 
-`sudo cp /etc/openvpn/server.conf /etc/openvpn/server.conf.template`
-
-Change ownership of the openvpn configuration files:
-
-`sudo chown www-data:www-data /etc/openvpn/server.conf /etc/openvpn/server.conf.template`
+`sudo chown www-data:www-data /etc/openvpn/server.conf`
 
 Now restart the openvpn service:
 
