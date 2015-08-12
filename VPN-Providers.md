@@ -11,12 +11,11 @@ To use these files, copy them to the appropriate folders:
 ```
 cp vpnservers.xml /var/www/vpnmgmt/vpnservers.xml
 cp server.conf /etc/openvpn/server.conf
-cp server.conf /etc/openvpn/server.conf.template
 ```
 
-Remember to change the ownership of server.conf and server.conf.template so that the scripts can modify the VPN server name you're connecting to:
+Remember to change the ownership of server.conf so that the scripts can modify the VPN server name you're connecting to:
 
-`sudo chown www-data:www-data /etc/openvpn/server.conf /etc/openvpn/server.conf.template`
+`sudo chown www-data:www-data /etc/openvpn/server.conf`
 
 Create the file /etc/openvpn/auth.txt. This file will contain your Newshosting login
 credentials:
