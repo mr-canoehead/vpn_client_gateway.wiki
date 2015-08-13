@@ -31,6 +31,12 @@ Save the file, then restart the web server to pick up the change:
 
 `sudo service lighttpd restart`
 
+To access the VPN Client Gateway management web page use the url:
+
+http://10.1.2.3:8080/
+
+of course replacing the IP address with the address of your Pi.
+
 ##Firewall##
 I ran into issues trying to use **iptables-persistent** on OSMC, the program exits with an error. To load the firewall rules at boot time, I run the firewall script by using **rc.local**
 
