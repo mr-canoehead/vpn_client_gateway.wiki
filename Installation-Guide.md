@@ -1,3 +1,5 @@
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: this installation guide works with the Raspbian Wheezy (2015-05-05) release. <b>It will not work with the recent Raspbian Jessie (2015-09-24) release.</b>
+
 This installation guide steps you through the process of setting up a VPN Client Gateway on a Raspberry Pi.
 
 Before you get started, make sure you have the following ready:
