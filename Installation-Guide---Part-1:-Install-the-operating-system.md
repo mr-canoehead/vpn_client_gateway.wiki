@@ -3,6 +3,8 @@ The Raspberry Pi expects a boot loader and operating system on the SD card. In o
 
 [http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
 
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: this installation guide works with the Raspbian Wheezy (2015-05-05) release. <b>It will not work with the recent Raspbian Jessie (2015-09-24) release.</b>
+
 Now we’ll write the disk image to the SD card. There are several tools that can be used to do this, e.g. flashnull and Win32DiskImager for Windows. This guide covers using the Linux <b>dd</b> utility. Care must be taken when using <b>dd</b> as it will overwrite any data on the target disk. You could potentially wipe out the data on your PC's hard drive. For additional guides on preparing SD cards for the Pi, visit the following web page:
 
 [http://www.raspberrypi.org/documentation/installation/installing-images/](http://www.raspberrypi.org/documentation/installation/installing-images/)
