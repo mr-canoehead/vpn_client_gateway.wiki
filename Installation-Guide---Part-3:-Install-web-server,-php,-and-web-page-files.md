@@ -88,7 +88,7 @@ www-data ALL=(root) NOPASSWD: /bin/su
 <h2>Install VPN gateway management web page files</h2>
 Extract the vpn_client_gw_www.tar.gz file to /var/www:
 
-`sudo su www-data -c 'tar -xvf vpn_client_gw_www.tar.gz -C /var/www/'`
+<code>tar -xvf vpn_client_gw_www.tar.gz -C /var/www/</code>
 
 That concludes the installation process, you should now be able to access the VPN client gateway management page by accessing the url http://10.1.2.50 (replacing the IP address with the address of your Pi). You should see the following web page:
 
