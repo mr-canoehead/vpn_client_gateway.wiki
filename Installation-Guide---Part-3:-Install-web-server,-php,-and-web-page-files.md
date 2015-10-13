@@ -11,7 +11,9 @@ Configure the web server root folder:
 
 Change the server.document-root setting as follows:
 
-<code>server.document-root        = "/var/www"</code>
+```
+server.document-root        = "/var/www"
+```
 
 In order to run scripts via the web server, we'll use php:
 
