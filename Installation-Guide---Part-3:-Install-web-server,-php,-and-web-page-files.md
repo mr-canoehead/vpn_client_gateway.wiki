@@ -5,6 +5,14 @@ We'll use the <b>lighttpd</b> web server for this project:
 
 `sudo apt-get install lighttpd`
 
+Configure the web server root folder:
+
+<code>sudo nano /etc/lighttpd/lighttpd.conf</code>
+
+Change the server.document-root setting as follows:
+
+<code>server.document-root        = "/var/www"</code>
+
 In order to run scripts via the web server, we'll use php:
 
 `sudo apt-get install php5-common php5-cgi php5 php5-curl`
