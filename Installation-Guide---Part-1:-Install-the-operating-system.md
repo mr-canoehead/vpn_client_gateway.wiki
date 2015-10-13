@@ -45,16 +45,20 @@ Now that the SD card has been prepared, we'll boot up the Pi and perform the ini
 *Note: the HDMI cable must be connected before booting the Pi, otherwise the display will remain
 blank until the next reboot.
 
-The Pi will boot and then automatically run the Raspbian setup utility. Perform the following actions:
+The Pi will boot to the desktop. To start the Raspbian configuration utility, open a terminal window and run the command:
+
+<code>sudo raspi-config</code>
+
+Perform the following actions:
 + Expand filesystem
 + Change user password
-+ Enable boot to command line
-+ Advanced Settings
++ Boot options &#x279e; choose 01 Console
++ Advanced Options
 	+ A2 - set hostname
 	+ A3 - Memory split (leave at default 64)
 	+ A4 - enable SSH
 
-Select <b>Finish &#x279e; Reboot</b> to complete the initial configuration and reboot the Pi.
+Select <b>Finish &#x279e; Yes</b> to complete the initial configuration and reboot the Pi.
 
 <h2>Configure network</h2>
 At the login prompt, log in using the username ‘pi’ and the password you entered in the setup utility. Use the <b>ifconfig</b> command to view the Pi's IP address:
