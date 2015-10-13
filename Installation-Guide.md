@@ -5,7 +5,7 @@ Before you get started, make sure you have the following ready:
 + Private Internet Access or Newshosting VPN account
 + 8GB (suggested minimum) SD card
 + Raspbian Jessie (2015-09-24) operating system image
-+ USB keyboard
++ USB keyboard + mouse
 
 The installation guide is divided into the following four parts:
 + [Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system)
