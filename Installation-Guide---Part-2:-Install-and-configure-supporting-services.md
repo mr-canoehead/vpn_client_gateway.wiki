@@ -136,11 +136,15 @@ daily
 rotate 4
 ```
 <h2>Configure iptables</h2>
-The firewall used by Raspbian is configured using iptables. It allows or blocks connections based on a set of rules. In order to allow the forwarding, http, and dns connections needed for this project we'll start with a working set of iptables rules. A script to load these rules is included with the files distributed with this document. Make the script executable:
+The firewall used by Raspbian is configured using iptables. It allows or blocks connections based on a set of rules. In order to allow the forwarding, http, and dns connections needed for this project we'll start with a working set of iptables rules. A script to load these rules is included with the project files. If you haven't already downloaded the VPN Client Gateway project files to your Pi, do so now:
 
-`sudo chmod +x ./vpn_client_gw_script.fw`
+<code>wget https://github.com/mr-canoehead/vpn_client_gateway/archive/master.zip</code>
 
-Run the script to load the rules:
+Extract the files:
+
+<code>unzip master.zip</code>
+
+Run the firewall script to load the iptables rules. You'll find the script in the folder vpn_client_gateway-master/fw:
 
 `sudo ./vpn_client_gw_script.fw`
 
