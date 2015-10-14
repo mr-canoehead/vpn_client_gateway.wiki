@@ -16,7 +16,7 @@ Raspberry Pi.
 *Note: to date, this solution has only been tested with the Private Internet Access and Newshosting VPN providers. It could be modified to work with other providers supporting openvpn service, but that is beyond the scope of this guide.
 
 <h2>Requirements</h2>
-+ Raspberry Pi B or B+
++ Raspberry Pi B, B+, or 2B
 + Private Internet Access or Newshosting VPN account
 + 8GB (suggested minimum) SD card
 + Raspbian operating system image
