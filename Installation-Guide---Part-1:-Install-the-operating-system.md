@@ -95,7 +95,7 @@ Reboot the Pi:
 
 After the Pi has rebooted, verify that the static IP address is being used.
 
-*Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.
 
 <h2>Update Raspbian</h2>
 Run the following commands to update the Raspbian OS and supporting software to the latest release:
