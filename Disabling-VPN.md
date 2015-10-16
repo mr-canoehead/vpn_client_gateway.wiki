@@ -10,7 +10,7 @@ I live in Canada. Let's say that when watching Canadian media, I want that traff
     <regionname>no VPN</regionname> 
 </vpnserver> 
 ```
-*Note that the servername <b>none</b> is a special keyword that tells the VPN Client Gateway to stop the VPN service and forward traffic via your normal ISP connection.
+<i>*Note that the servername <b>none</b> is a special keyword that tells the VPN Client Gateway to stop the VPN service and forward traffic via your normal ISP connection.</i>
 
 Then I'll include this server in the basicvpnservers list:
 
