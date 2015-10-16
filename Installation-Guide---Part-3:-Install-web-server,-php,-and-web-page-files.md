@@ -45,7 +45,7 @@ Add the pi user to the www-data group:
 
 Now log out and log back in to pick up the group permissions.
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: if you don't log out and log back in to pick up the new group permissions, you'll encounter errors in subsequent operations.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you don't log out and log back in to pick up the new group permissions, you'll encounter errors in subsequent operations.</i>
 
 <h2>Test web server and php installation</h2>
 To test the lighttpd and php installation, we'll create a simple php script that displays the php system info:
@@ -96,7 +96,7 @@ That concludes the installation process, you should now be able to access the VP
 
 ![](https://cloud.githubusercontent.com/assets/10369989/6771309/3a1ce5be-d099-11e4-9d7f-8817893a3caf.png)
 
-*Note: the list of vpn servers can be customized, please refer to [Additional Information: Modifying the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
+<i>*Note: the list of vpn servers can be customized, please refer to [Additional Information: Modifying the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)</i>
 
 <hr>
 [Proceed to Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
