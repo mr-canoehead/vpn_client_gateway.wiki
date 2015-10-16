@@ -3,13 +3,13 @@ The Raspberry Pi expects a boot loader and operating system on the SD card. In o
 
 [http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: each new release of Raspbian introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspbian Jessie (2015-09-24) release.</b>
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: each new release of Raspbian introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspbian Jessie (2015-09-24) release.</i>
 
 Now we’ll write the disk image to the SD card. There are several tools that can be used to do this, e.g. flashnull and Win32DiskImager for Windows. This guide covers using the Linux <b>dd</b> utility. Care must be taken when using <b>dd</b> as it will overwrite any data on the target disk. You could potentially wipe out the data on your PC's hard drive. For additional guides on preparing SD cards for the Pi, visit the following web page:
 
 [http://www.raspberrypi.org/documentation/installation/installing-images/](http://www.raspberrypi.org/documentation/installation/installing-images/)
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: the following operations will overwrite any data stored on the SD card.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: the following operations will overwrite any data stored on the SD card.</i>
 
 First, find the disk name of the SD card on your PC:
 
@@ -87,7 +87,7 @@ iface eth0 inet static
         gateway 10.1.2.1
 ```
 
-*Note: modify the settings to match your network.
+<i>*Note: modify the settings to match your network.</i>
 
 Reboot the Pi:
 
@@ -95,7 +95,7 @@ Reboot the Pi:
 
 After the Pi has rebooted, verify that the static IP address is being used.
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.</i>
 
 <h2>Update Raspbian</h2>
 Run the following commands to update the Raspbian OS and supporting software to the latest release:
