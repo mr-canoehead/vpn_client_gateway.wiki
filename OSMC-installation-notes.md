@@ -37,30 +37,6 @@ http://10.1.2.3:8080/
 
 of course replacing the IP address with the address of your Pi.
 
-##Firewall##
-I ran into issues trying to use **iptables-persistent** on OSMC, the program exits with an error. To load the firewall rules at boot time, I run the firewall script by using **rc.local**
-
-Create a directory for the firewall script:
-
-`sudo mkdir /etc/fw`
-
-Copy the firewall script:
-
-`sudo cp vpn_client_gw_script.fw /etc/fw`
-
-Edit rc.local:
-
-`sudo nano /etc/rc.local`
-
-Add the following lines:
-
-```
-/etc/fw/vpn_client_gw_script.fw
-exit 0
-```
-
-The firewall rules will be loaded on the next reboot.
-
 <h2>Transmission</h2>
 Transmission is an open source BitTorrent client. By installing the Transmission 'server' on the Pi, you can let the Pi manage your downloads. Transmission provides a web interface which allows you to monitor, add, and remove torrents. Transmission's web server binds to port 9091, the firewall rules allow TCP connections to this port from the LAN by default.
 
