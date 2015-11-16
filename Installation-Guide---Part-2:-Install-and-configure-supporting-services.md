@@ -81,6 +81,10 @@ svpa214S
 ```
 The first line is your user name, the second line is your password.
 
+Make the file read/writeable only by root:
+
+`sudo chmod 600 /etc/openvpn/auth.txt`
+
 Create the file /etc/openvpn/server.conf:
 
 `sudo nano /etc/openvpn/server.conf`
