@@ -70,21 +70,16 @@ You can now log in to your Pi via ssh from your desktop PC, e.g.:
 <code>ssh -l pi 10.1.2.50</code>
 
 <h3>Assign a static IP address</h3>
-Edit the file /etc/network/interfaces:
+Edit the file /etc/dhcpd.conf:
 
-<code>sudo nano /etc/network/interfaces</code>
+<code>sudo nano /etc/dhcpcd.conf</code>
 
-Here is an example /etc/network/interfaces with static IP:
+Here is an example /etc/dhcpcd.conf with static IP:
 ```
-auto lo
-iface lo inet loopback
-
-auto eth0
-allow-hotplug eth0
-iface eth0 inet static
-        address 10.1.2.50
-        netmask 255.255.255.0
-        gateway 10.1.2.1
+interface eth0
+static ip_address=10.1.2.50/24	
+static routers=10.1.2.1
+static domain_name_servers=8.8.8.8 8.8.4.4
 ```
 
 <i>*Note: modify the settings to match your network.</i>
