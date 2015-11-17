@@ -70,7 +70,7 @@ You can now log in to your Pi via ssh from your desktop PC, e.g.:
 <code>ssh -l pi 10.1.2.50</code>
 
 <h3>Assign a static IP address</h3>
-Edit the file /etc/dhcpd.conf:
+Edit the file /etc/dhcpcd.conf:
 
 <code>sudo nano /etc/dhcpcd.conf</code>
 
