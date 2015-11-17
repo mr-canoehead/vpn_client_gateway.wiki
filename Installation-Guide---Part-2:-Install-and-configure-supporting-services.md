@@ -19,24 +19,6 @@ domain-needed
 bogus-priv
 ```
 
-Uncomment the 'no-resolv' setting:
-```
-# If you don't want dnsmasq to read /etc/resolv.conf or any other
-# file, getting its servers from this file instead (see below), then
-# uncomment this.
-no-resolv
-```
-
-Add Google's DNS servers 8.8.8.8 and 8.8.4.4:
-```
-# Add other name servers here, with domain specs if they are for
-# non-public domains.
-#server=/localnet/192.168.0.1
-server=8.8.8.8
-server=8.8.4.4
-```
-
-
 Uncomment the ‘interface’ setting, set it to eth0:
 ```
 # If you want dnsmasq to listen for DHCP and DNS requests only on
@@ -59,7 +41,7 @@ Install openvpn:
 
 Download the openvpn configuration files from the Private Internet Access site:
 
-`wget --no-check-certificate https://www.privateinternetaccess.com/openvpn/openvpn.zip`
+`wget https://www.privateinternetaccess.com/openvpn/openvpn.zip`
 
 Extract the files in the pi user's home folder:
 
