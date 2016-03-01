@@ -7,6 +7,7 @@
  + [Perform initial setup](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#perform-initial-setup)
  + [Configure network](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#configure-network)
  + [Update Raspbian](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#update-raspbian)
+ + [Update firmware](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#update-firmware)
 
 [Part 2: Install and configure supporting services](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services)
  + [Install DNS forwarder](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-the-dns-forwarder)
