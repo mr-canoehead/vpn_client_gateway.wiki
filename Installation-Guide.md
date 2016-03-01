@@ -4,7 +4,7 @@ Before you get started, make sure you have the following ready:
 + Raspberry Pi B or B+
 + Private Internet Access or Newshosting VPN account
 + 8GB (suggested minimum) SD card
-+ Raspbian Jessie (2015-11-21) operating system image
++ Raspbian Jessie Lite (2016-02-29) operating system image
 + USB keyboard + mouse
 
 The installation guide is divided into the following four parts:
