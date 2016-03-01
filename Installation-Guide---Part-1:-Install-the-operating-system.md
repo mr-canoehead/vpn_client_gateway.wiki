@@ -100,5 +100,18 @@ Run the following commands to update the Raspbian OS and supporting software to 
 <code>sudo apt-get upgrade</code>
 
 The upgrade operation will take several minutes to complete
+
+<h2>Update firmware</h2>
+Run the following commands to update the Raspberry Pi's firmware:
+
+<code>sudo apt-get install rpi-update</code>
+
+<code>sudo rm /boot/.firmware*</code>
+
+<code>sudo rpi-update</code>
+
+<code>sudo reboot</code>
+
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you don't update the firmware, you may encounter kernel module errors later in the installation.</i>
 <hr>
 [Proceed to Part 2: Install and configure supporting services](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services)
