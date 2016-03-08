@@ -104,7 +104,7 @@ The upgrade operation will take several minutes to complete
 <h2>Update firmware</h2>
 Run the following commands to update the Raspberry Pi's firmware:
 
-<code>sudo apt-get install rpi-update</code>
+<code>sudo apt-get install -y rpi-update</code>
 
 <code>sudo rm /boot/.firmware*</code>
 
