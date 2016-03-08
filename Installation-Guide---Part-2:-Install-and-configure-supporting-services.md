@@ -4,7 +4,7 @@ Now that the base OS is installed, we will install and configure the supporting 
 
 The DNS forwarder will accept DNS requests from clients and forward them to real name servers (e.g. Google's 8.8.8.8). This will prevent DNS leaks when clients are using the Pi as a router/gateway. We'll use <b>dnsmasq</b> as our DNS forwarder for this project:
 
-`sudo apt-get install dnsmasq`
+`sudo apt-get install -y dnsmasq`
 
 Edit /etc/dnsmasq.conf:
 
@@ -37,7 +37,7 @@ For this project, we'll use <b>openvpn</b> to provide virtual private network co
 
 Install openvpn:
 
-`sudo apt-get install openvpn`
+`sudo apt-get install -y openvpn`
 
 Download the openvpn configuration files from the Private Internet Access site:
 
@@ -138,7 +138,7 @@ To save these rules so that they reload at boot time, we'll use the <b>iptables-
 
 Install iptables-persistent:
 
-`sudo apt-get install iptables-persistent`
+`sudo apt-get install -y iptables-persistent`
 
 During the installation, the program will prompt you to save the current iptables rules (ipV4 and ipV6).
 Acknowledge both prompts. The iptables rules are now saved and will be re-loaded at boot time.
