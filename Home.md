@@ -13,7 +13,7 @@ and family who may not have much technical knowledge.
 Using this guide and the associated files, you can set up your own VPN client gateway running on a
 Raspberry Pi.
 
-*Note: to date, this solution has only been tested with the Private Internet Access and Newshosting VPN providers. It could be modified to work with other providers supporting openvpn service, but that is beyond the scope of this guide.
+*Note: to date, this solution has only been tested with the Private Internet Access, PureVPN, and Newshosting VPN providers. It could be modified to work with other providers supporting openvpn service, but that is beyond the scope of this guide.
 
 <h2>Requirements</h2>
 + Raspberry Pi B, B+, or 2B
