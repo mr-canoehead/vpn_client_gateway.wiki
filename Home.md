@@ -17,7 +17,7 @@ Raspberry Pi.
 
 <h2>Requirements</h2>
 + Raspberry Pi B, B+, or 2B
-+ Private Internet Access or Newshosting VPN account
++ Private Internet Access, PureVPN, or Newshosting VPN account
 + 8GB (suggested minimum) SD card
 + Raspbian operating system image
 + USB keyboard
