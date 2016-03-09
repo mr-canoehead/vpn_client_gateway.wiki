@@ -45,7 +45,7 @@ Now that the SD card has been prepared, we'll boot up the Pi and perform the ini
 *Note: the HDMI cable must be connected before booting the Pi, otherwise the display will remain
 blank until the next reboot.
 
-The Pi will boot to the desktop. To start the Raspbian configuration utility, open a terminal window and run the command:
+To start the Raspbian configuration utility, open a terminal window and run the command:
 
 <code>sudo raspi-config</code>
 
