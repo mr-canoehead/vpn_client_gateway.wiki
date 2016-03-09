@@ -2,6 +2,7 @@ The standard setup assumes that you are using [Private Internet Access](https://
 
 ##PureVPN##
 Configuration files for the PureVPN service are included with the project, they can be found in the following folder:
+
 `www/vpnmgmt/vpn_providers/purevpn`
 
 To use these files, copy them to the appropriate folders:
