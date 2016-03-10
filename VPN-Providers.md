@@ -1,7 +1,7 @@
 The standard setup assumes that you are using [Private Internet Access](https://www.privateinternetaccess.com/) as your VPN provider. It is possible to modify the system to support other OpenVPN providers by creating the appropriate vpnservers.xml and server.conf files.
 
 ##PureVPN##
-Configuration files for the PureVPN service are included with the project, they can be found in the following folder:
+Configuration files for the [PureVPN](https://www.purevpn.com) service are included with the project, they can be found in the following folder:
 
 `www/vpnmgmt/vpn_providers/purevpn`
 
