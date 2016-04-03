@@ -19,6 +19,7 @@ There are five sections containing additional information:
 + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
 + [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers)
 + [OSMC Installation Notes](https://github.com/mr-canoehead/vpn_client_gateway/wiki/OSMC-installation-notes)
++ [SOCKS Proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
 
 <hr>
 [Proceed to Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system)
