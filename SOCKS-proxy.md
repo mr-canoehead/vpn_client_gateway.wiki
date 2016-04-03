@@ -1,6 +1,6 @@
 Many applications support the use of a SOCKS proxy. By implementing a SOCKS proxy on the VPN Client Gateway, we can tunnel network traffic for specific applications on a computer through the VPN Client Gateway while traffic for other applications on the same computer are handled by the main network router.
 
-<h2>Install and configure the SOCKS5 proxy</h2>
+<h2>Install and configure the SOCKS proxy</h2>
 For this configuration, we will use the Dante SOCKS server. Install the dante-server package:
 
 <code>sudo apt-get install -y dante-server</code>
