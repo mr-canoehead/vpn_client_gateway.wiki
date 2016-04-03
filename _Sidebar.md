@@ -32,7 +32,7 @@
  + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
  + [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers)
  + [OSMC installation notes](https://github.com/mr-canoehead/vpn_client_gateway/wiki/OSMC-installation-notes)
- + [SOCKS proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
+ + [SOCKS Proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
 
 **Media Streamer Usage Notes:**
 + [Apple TV](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Apple-TV-notes)
