@@ -92,7 +92,7 @@ svpa214S
 ```
 The first line is your user name, the second line is your password.
 
-You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/,  They should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip)
+You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/; they should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip).
 
 ##Other VPN providers##
 If you modify this project to work with other OpenVPN providers, please let me know so that we can incorporate the configuration files into the project and update the wiki.
