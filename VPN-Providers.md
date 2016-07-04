@@ -94,10 +94,10 @@ The first line is your user name, the second line is your password.
 
 I'd recommend adding the NordVPN DNS servers to your /etc/dnsmasq.conf file in order to ensure you're DNS queries appear local
 
-...
+```
 server=162.242.211.137
 server=78.46.223.24
-...
+```
 
 You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/; they should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip).
 
