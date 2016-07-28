@@ -49,7 +49,7 @@ Extract the files in the pi user's home folder:
 
 Copy the files Certificate Revocation List and Certificate Authority certificate files to /etc/openvpn:
 
-`sudo cp openvpn/crl.pem openvpn/ca.crt /etc/openvpn`
+`sudo cp openvpn/crl.rsa.2048.pem openvpn/ca.rsa.2048.crt /etc/openvpn`
 
 Create the file /etc/openvpn/auth.txt. This file will contain your Private Internet Access login
 credentials:
@@ -76,20 +76,22 @@ The file contents should be as follows:
 client
 dev tun0
 proto udp
-remote us-west.privateinternetaccess.com 1194
+remote us-west.privateinternetaccess.com 1198
 resolv-retry infinite
 keepalive 10 60
 nobind
 persist-key
 redirect-gateway
-ca ca.crt
+cipher aes-128-cbc
+auth sha1
 tls-client
 remote-cert-tls server
 auth-user-pass auth.txt
 comp-lzo
 verb 1
 reneg-sec 0
-crl-verify crl.pem
+crl-verify crl.rsa.2048.pem
+ca ca.rsa.2048.crt
 ```
 
 Change ownership of the openvpn configuration file:
