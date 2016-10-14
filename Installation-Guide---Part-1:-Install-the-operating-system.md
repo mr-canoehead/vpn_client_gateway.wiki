@@ -1,5 +1,5 @@
 <h2>Prepare the SD card</h2>
-The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Jessie Lite (2016-05-27) image; links are provided at the following website:
+The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Jessie Lite (2016-09-23) image; links are provided at the following website:
 
 [http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
 
