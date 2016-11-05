@@ -101,5 +101,7 @@ server=78.46.223.24
 
 You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/; they should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip).
 
+I've added a new bash script (in my fork, not yet merged) to update the NordVPN servers as they appear to be changing constantly.  In order to update the servers run /var/www/vpnmgmt/vpn_providers/nordvpn/vpn_update.sh as sudo.
+
 ##Other VPN providers##
 If you modify this project to work with other OpenVPN providers, please let me know so that we can incorporate the configuration files into the project and update the wiki.
