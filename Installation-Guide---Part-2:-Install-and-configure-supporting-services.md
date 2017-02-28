@@ -132,11 +132,7 @@ Extract the files:
 
 <code>unzip master.zip</code>
 
-Run the firewall script to load the iptables rules. You'll find the script in the folder vpn_client_gateway-master/fw:
-
-`./fw-config`
-
-To save these rules so that they reload at boot time, we'll use the <b>iptables-persistent</b> utility.
+The firewall configuration script uses the <b>iptables-persistent</b> utility to save the firewall rules so that they persist across reboots.
 
 Install iptables-persistent:
 
@@ -144,6 +140,10 @@ Install iptables-persistent:
 
 During the installation, the program will prompt you to save the current iptables rules (ipV4 and ipV6).
 Acknowledge both prompts. The iptables rules are now saved and will be re-loaded at boot time.
+
+Run the firewall configuration script to load the iptables rules. You'll find the script in the folder vpn_client_gateway-master/fw:
+
+`./fw-config`
 
 For additional information on iptables, refer to [Additional Information: Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules).
 
