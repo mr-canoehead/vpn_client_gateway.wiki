@@ -134,7 +134,7 @@ Extract the files:
 
 Run the firewall script to load the iptables rules. You'll find the script in the folder vpn_client_gateway-master/fw:
 
-`sudo ./vpn_client_gw_script.fw`
+`./fw-config`
 
 To save these rules so that they reload at boot time, we'll use the <b>iptables-persistent</b> utility.
 
