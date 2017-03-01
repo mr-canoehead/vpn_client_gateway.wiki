@@ -33,11 +33,7 @@ We now need to set permissions on the /var/www directory.
 
 Change the directory owner and group:
 
-`sudo chown www-data:www-data /var/www`
-
-allow the group to write to the directory:
-
-`sudo chmod 775 /var/www`
+`sudo chown www-data:www-data /var/www/html/vpnmgmt`
 
 Add the pi user to the www-data group:
 
