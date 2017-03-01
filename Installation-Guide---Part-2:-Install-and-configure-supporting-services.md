@@ -98,9 +98,9 @@ Change ownership of the openvpn configuration file:
 
 `sudo chown www-data:www-data /etc/openvpn/server.conf`
 
-Now restart the openvpn service:
+Now reboot to start the openvpn service:
 
-`sudo service openvpn restart`
+`sudo reboot`
 
 If you want to follow the connection process in the logs, open another ssh session and execute the
 following command:
