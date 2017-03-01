@@ -5,16 +5,6 @@ We'll use the <b>lighttpd</b> web server for this project:
 
 `sudo apt-get install -y lighttpd`
 
-Configure the web server root folder:
-
-<code>sudo nano /etc/lighttpd/lighttpd.conf</code>
-
-Change the server.document-root setting as follows:
-
-```
-server.document-root        = "/var/www"
-```
-
 In order to run scripts via the web server, we'll use php:
 
 `sudo apt-get install -y php5-common php5-cgi php5 php5-curl`
@@ -27,14 +17,6 @@ then force lighttpd to reload its configuration:
 
 `sudo service lighttpd force-reload`
 
-
-<h2>Change web root folder permissions</h2>
-We now need to set permissions on the /var/www directory.
-
-Change the directory owner and group:
-
-`sudo chown www-data:www-data /var/www/html/vpnmgmt`
-
 Add the pi user to the www-data group:
 
 `sudo usermod -a -G www-data pi`
@@ -46,7 +28,7 @@ Now log out and log back in to pick up the group permissions.
 <h2>Test web server and php installation</h2>
 To test the lighttpd and php installation, we'll create a simple php script that displays the php system info:
 
-`nano /var/www/phpinfo.php`
+`nano /var/www/html/phpinfo.php`
 
 The file contents should be as follows:
 ```
@@ -57,7 +39,7 @@ phpinfo();
 Now we can try to run this script from a web browser on a PC. To call the script, enter the following
 url:
 
-http://10.1.2.50/phpinfo.php
+http://10.1.2.50/vpnmgmt/phpinfo.php
 
 of course changing the IP address to the address of your Pi.
 The web page should update and display the php system info, similar to this:
@@ -84,9 +66,9 @@ www-data ALL=(root) NOPASSWD: /bin/su
 ```
 
 <h2>Install VPN gateway management web page files</h2>
-Extract the vpn_client_gw_www.tar.gz file to /var/www:
+Extract the vpn_client_gw_www.tar.gz file to /var/www/html:
 
-<code>tar -xvf vpn_client_gw_www.tar.gz -C /var/www/</code>
+<code>tar -xvf vpn_client_gw_www.tar.gz -C /var/www/html/</code>
 
 Change ownership of the vpnmgmt directory:
 
