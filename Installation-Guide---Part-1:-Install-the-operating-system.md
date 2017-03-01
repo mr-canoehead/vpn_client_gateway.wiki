@@ -50,13 +50,16 @@ To start the Raspbian configuration utility, open a terminal window and run the 
 <code>sudo raspi-config</code>
 
 Perform the following actions:
-+ Expand filesystem
-+ Change user password
-+ Boot options &#x279e; choose 01 Console
++ Chanage user password
++ Hostname
++ Boot options &#x279e; B1 Desktop / CLI &#x279e; B1 Console (text console, requiring user to log in)
++ Interfacing options &#x279e; P2 SSH &#x279e; Enable SSH
 + Advanced Options
-	+ A2 - set hostname
-	+ A3 - Memory split (leave at default 64)
-	+ A4 - enable SSH
+	+ A1 - Expand filesystem
+	+ A3 - Memory split (leave at the default 64)
++ Localisation options
+	+ I2 - Change timezone
+
 
 Select <b>Finish &#x279e; Yes</b> to complete the initial configuration and reboot the Pi.
 
