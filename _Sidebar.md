@@ -26,6 +26,7 @@
 [Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
 
 **Additional Information:**
+ + [Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker)
  + [IPv6 DNS & traffic leaks](https://github.com/mr-canoehead/vpn_client_gateway/wiki/IPv6-DNS-&-traffic-leaks)
  + [Kill Switch feature](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Kill-Switch-feature)
  + [Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules)
