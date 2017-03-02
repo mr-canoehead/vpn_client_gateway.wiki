@@ -72,7 +72,7 @@ Extract the vpn_client_gw_www.tar.gz file to /var/www/html:
 
 Change ownership of the vpnmgmt directory:
 
-<code>sudo chown www-data:www-data /var/www/vpnmgmt</code>
+<code>sudo chown www-data:www-data /var/www/html/vpnmgmt</code>
 
 That concludes the installation process, you should now be able to access the VPN client gateway management page by accessing the url http://10.1.2.50 (replacing the IP address with the address of your Pi). You should see the following web page:
 
