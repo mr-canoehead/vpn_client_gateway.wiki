@@ -2,6 +2,13 @@
 
 <h1>Adding Pi-hole to your existing VPN Client Gateway</h1>
 This is very straightforward as Pi-hole has an excellent installer which checks for installed packages and prerequisites. Just run the Pi-hole [one-step automated install script](https://github.com/pi-hole/pi-hole/#one-step-automated-install) and your Pi will soon be blocking thousands of ad sites in addition to acting as your VPN Client Gateway.
+
+Notes:
+
+During installation the Pi-hole script will pick up the IP address of the VPN interface when setting your Pi's static IP address. Make sure you change this to the eth0 (ethernet) IPv4 address of your Pi.
+
+The script will also ask to add firewall rules for HTTP and DNS. Make sure you select 'No' when asked.
+
 <h1>Adding the VPN Client Gateway to your existing Pi-hole server</h1>
 Since Pi-hole is already installed on your Pi, several of the required packages and prerequisites have been taken care of. Here is the additional work required to add the VPN Client Gateway:
 <h2>Configure dnsmasq</h2>
