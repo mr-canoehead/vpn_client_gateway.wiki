@@ -105,4 +105,5 @@ Run the following commands to update the Raspbian OS and supporting software to 
 The upgrade operation will take several minutes to complete
 
 <hr>
+
 [Proceed to Part 2: Install and configure supporting services](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services)
