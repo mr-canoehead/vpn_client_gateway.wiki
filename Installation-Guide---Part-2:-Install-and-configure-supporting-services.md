@@ -165,5 +165,7 @@ net.ipv6.conf.all.disable_ipv6=1
 To enable the changes, run the following command:
 
 `sudo sysctl -p /etc/sysctl.conf`
+
 <hr>
+
 [Proceed to Part 3: Install web server, php, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-3:-Install-web-server,-php,-and-web-page-files)
