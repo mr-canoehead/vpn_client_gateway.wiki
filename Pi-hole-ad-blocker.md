@@ -113,8 +113,6 @@ following command:
 
 `sudo tail -f /var/log/syslog`
 
-install curl
-
 Any openvpn connection errors will be shown.
 
 <h2>Configure iptables</h2>
@@ -157,9 +155,7 @@ Add the following line:
 
 To enable the changes, run the following command:
 
-`sudo sysctl -p /et
-install curl
-c/sysctl.conf`
+`sudo sysctl -p /etc/sysctl.conf`
 
 <h2>Install required lighttpd module</h2>
 The web server <b>lighttpd</b> and several of its modules have already been installed, but we need the <b>php5-curl</b> module as well:
