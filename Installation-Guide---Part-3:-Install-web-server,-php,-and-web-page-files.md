@@ -28,7 +28,7 @@ Now log out and log back in to pick up the group permissions.
 <h2>Test web server and php installation</h2>
 To test the lighttpd and php installation, we'll create a simple php script that displays the php system info:
 
-`nano /var/www/html/phpinfo.php`
+`sudo nano /var/www/html/phpinfo.php`
 
 The file contents should be as follows:
 ```
@@ -39,7 +39,7 @@ phpinfo();
 Now we can try to run this script from a web browser on a PC. To call the script, enter the following
 url:
 
-http://10.1.2.50/vpnmgmt/phpinfo.php
+http://10.1.2.50/phpinfo.php
 
 of course changing the IP address to the address of your Pi.
 The web page should update and display the php system info, similar to this:
