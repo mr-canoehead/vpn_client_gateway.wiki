@@ -8,7 +8,7 @@ Configuration files for the [PureVPN](https://www.purevpn.com) service are inclu
 To use these files, copy them to the appropriate folders:
 
 ```
-cp vpnservers.xml /var/www/vpnmgmt/vpnservers.xml
+cp vpnservers.xml /var/www/html/vpnmgmt/vpnservers.xml
 cp server.conf /etc/openvpn/server.conf
 ```
 
