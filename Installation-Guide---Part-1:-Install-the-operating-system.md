@@ -79,7 +79,7 @@ Look for the link/ether MAC address:
 
 <code>2: enxb827eb530c4e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
     link/ether <b>b8:27:eb:53:0c:4e</b> brd ff:ff:ff:ff:ff:ff
-    inet 10.1.2.3/24 brd 10.1.2.255 scope global eth0
+    inet 10.1.2.3/24 brd 10.1.2.255 scope global enxb827eb530c4e
        valid_lft forever preferred_lft forever</code>
 
 Now create a udev rule file:
