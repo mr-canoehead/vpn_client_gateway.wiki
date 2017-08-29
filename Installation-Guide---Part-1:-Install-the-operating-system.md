@@ -67,7 +67,7 @@ Select <b>Finish &#x279e; Yes</b> to complete the initial configuration and rebo
 
 <img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you are installing the VPN Client Gateway on Raspbian 'stretch' (Debian 9), please pay attention to the following information.</i>
 
-Raspbian stretch (Debian 9) introduces a significant change to the way we work with network interfaces: <b>Predictable Network Interface Names</b>. Network interfaces now include the MAC address of the interface which means that instead of 'eth0' your network interface is now named 'enxb827eb123456' or similar.
+Raspbian stretch (Debian 9) introduces a significant change to the way we work with network interfaces: <b>Predictable Network Interface Names</b>. Network interface names now include the MAC address of the interface which means that instead of 'eth0' your network interface is now named 'enxb827eb123456' or similar.
 
 This change is a good one for several reasons, but it does cause issues with the VPN Client Gateway setup in that the various related scripts expect the ethernet interface name to be 'eth0'. The long term solution is to update the scripts to accomodate the new naming scheme, but for the interim we'll use a workaround: renaming the ethernet interface to 'eth0' via a udev rule.
 
