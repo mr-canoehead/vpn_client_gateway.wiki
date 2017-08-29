@@ -1,9 +1,9 @@
 <h2>Prepare the SD card</h2>
-The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Jessie Lite (2017-02-16) image; links are provided at the following website:
+The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Stretch Lite (2017-08-16) image; links are provided at the following website:
 
 [http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: each new release of Raspbian introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspbian Jessie Lite (2017-02-16) release.</i>
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: each new release of Raspbian introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspbian Jessie Stretch (2017-08-16) release.</i>
 
 Now we’ll write the disk image to the SD card. There are several tools that can be used to do this, e.g. flashnull and Win32DiskImager for Windows. This guide covers using the Linux <b>dd</b> utility. Care must be taken when using <b>dd</b> as it will overwrite any data on the target disk. You could potentially wipe out the data on your PC's hard drive. For additional guides on preparing SD cards for the Pi, visit the following web page:
 
@@ -65,9 +65,9 @@ Select <b>Finish &#x279e; Yes</b> to complete the initial configuration and rebo
 
 <h2>Configure network</h2>
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you are installing the VPN Client Gateway on Raspbian 'stretch' (Debian 9), please pay attention to the following information.</i>
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you are installing the VPN Client Gateway on Raspbian Stretch (Debian 9), please pay attention to the following information.</i>
 
-Raspbian stretch (Debian 9) introduces a significant change to the way we work with network interfaces: <b>Predictable Network Interface Names</b>. Network interface names now include the MAC address of the interface which means that instead of 'eth0' your network interface is now named 'enxb827eb123456' or similar.
+Raspbian Stretch (Debian 9) introduces a significant change to the way we work with network interfaces: <b>Predictable Network Interface Names</b>. Network interface names now include the MAC address of the interface which means that instead of 'eth0' your network interface is now named 'enxb827eb123456' or similar.
 
 This change is a good one for several reasons, but it does cause issues with the VPN Client Gateway setup in that the various related scripts expect the ethernet interface name to be 'eth0'. The long term solution is to update the scripts to accomodate the new naming scheme, but for the interim we'll use a workaround: renaming the ethernet interface to 'eth0' via a udev rule.
 
