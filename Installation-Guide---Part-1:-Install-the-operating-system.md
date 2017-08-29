@@ -75,20 +75,21 @@ First, find the MAC address for the ethernet interface:
 
 <code>ip addr show</code>
 
-Look for the link/ether MAC address:
+Look for the link/ether MAC address (in this example, it is b8:27:eb:53:0c:4e):
 
-<code>2: enxb827eb530c4e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether <b>b8:27:eb:53:0c:4e</b> brd ff:ff:ff:ff:ff:ff
+```
+2: enxb827eb530c4e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether b8:27:eb:53:0c:4e brd ff:ff:ff:ff:ff:ff
     inet 10.1.2.3/24 brd 10.1.2.255 scope global enxb827eb530c4e
        valid_lft forever preferred_lft forever</code>
-
+```
 Now create a udev rule file:
 
 <code>sudo nano /etc/udev/rules.d/70-persistent-net.rules</code>
 
 add the following rule, using your MAC address (not the one shown):
 
-<code>SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="<b>b8:27:eb:53:0c:4e</b>", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth0"</code>
+<code>SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?\*", ATTR{address}=="<b>b8:27:eb:53:0c:4e</b>", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth0"</code>
 
 Now save the file and reboot:
 
