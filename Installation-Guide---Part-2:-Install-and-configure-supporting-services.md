@@ -19,7 +19,7 @@ domain-needed
 bogus-priv
 ```
 
-Uncomment the ‘interface’ setting, set it to eth0:
+Uncomment the ‘interface’ setting, set it to the name of your gateway interface, e.g. "eth0":
 ```
 # If you want dnsmasq to listen for DHCP and DNS requests only on
 # specified interfaces (and the loopback) give the name of the
