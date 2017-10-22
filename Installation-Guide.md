@@ -4,7 +4,7 @@ Before you get started, make sure you have the following ready:
 + Raspberry Pi B or B+
 + Private Internet Access or Newshosting VPN account
 + 8GB (suggested minimum) SD card
-+ Raspbian Stretch Lite (2017-08-16) operating system image
++ Raspbian Stretch Lite (2017-09-07) operating system image
 + USB keyboard + mouse
 
 The installation guide is divided into the following four parts:
