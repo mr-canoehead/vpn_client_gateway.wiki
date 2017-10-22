@@ -7,7 +7,7 @@ We'll use the <b>lighttpd</b> web server for this project:
 
 In order to run scripts via the web server, we'll use php:
 
-`sudo apt-get install -y php5-common php5-cgi php5 php5-curl`
+`sudo apt-get install -y php-common php-cgi php php-curl php-xml`
 
 Enable the php CGI module in lighttpd:
 
