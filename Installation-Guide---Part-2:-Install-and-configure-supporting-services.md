@@ -33,7 +33,10 @@ Save the file. To pick up the changes, restart the dnsmasq service:
 `sudo service dnsmasq restart`
 
 <h2>Install openvpn</h2>
-For this project, we'll use <b>openvpn</b> to provide virtual private network connections. This guide assumes the use of the Private Internet Access VPN service. If you are using the PureVPN, Newshosting VPN, or NordVPN service, please refer to the notes in [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers).
+For this project, we'll use <b>openvpn</b> to provide virtual private network connections. This guide assumes the use of the Private Internet Access VPN service. If you are using the PureVPN, Newshosting VPN, or NordVPN service, please refer to the notes in the following page:
+
+
+https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers
 
 Install openvpn:
 
