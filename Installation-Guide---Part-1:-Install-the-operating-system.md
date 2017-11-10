@@ -50,7 +50,7 @@ To start the Raspbian configuration utility, open a terminal window and run the 
 <code>sudo raspi-config</code>
 
 Perform the following actions:
-+ Chanage user password
++ Change user password
 + Hostname
 + Boot options &#x279e; B1 Desktop / CLI &#x279e; B1 Console (text console, requiring user to log in)
 + Interfacing options &#x279e; P2 SSH &#x279e; Enable SSH
@@ -65,39 +65,9 @@ Select <b>Finish &#x279e; Yes</b> to complete the initial configuration and rebo
 
 <h2>Configure network</h2>
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you are installing the VPN Client Gateway on Raspbian Stretch (Debian 9), please pay attention to the following information.</i>
+At the login prompt, log in using the username ‘pi’ and the password you entered in the setup utility. Use the <b>ip</b> command to view the Pi's IP address:
 
-Raspbian Stretch (Debian 9) introduces a significant change to the way we work with network interfaces: <b>Predictable Network Interface Names</b>. Network interface names now include the MAC address of the interface which means that instead of 'eth0' your network interface is now named 'enxb827eb123456' or similar.
-
-This change is a good one for several reasons, but it does cause issues with the VPN Client Gateway setup in that the various related scripts expect the ethernet interface name to be 'eth0'. The long term solution is to update the scripts to accomodate the new naming scheme, but for the interim we'll use a workaround: renaming the ethernet interface to 'eth0' via a udev rule.
-
-First, find the MAC address for the ethernet interface:
-
-<code>ip addr show</code>
-
-Look for the link/ether MAC address (in this example, it is b8:27:eb:53:0c:4e):
-
-```
-2: enxb827eb530c4e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether b8:27:eb:53:0c:4e brd ff:ff:ff:ff:ff:ff
-    inet 10.1.2.3/24 brd 10.1.2.255 scope global enxb827eb530c4e
-       valid_lft forever preferred_lft forever</code>
-```
-Now create a udev rule file:
-
-<code>sudo nano /etc/udev/rules.d/70-persistent-net.rules</code>
-
-add the following rule, using your MAC address (not the one shown):
-
-<code>SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?\*", ATTR{address}=="<b>b8:27:eb:53:0c:4e</b>", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth0"</code>
-
-Now save the file and reboot:
-
-<code>sudo reboot</code>
-
-At the login prompt, log in using the username ‘pi’ and the password you entered in the setup utility. Use the <b>ifconfig</b> command to view the Pi's IP address:
-
-<code>ifconfig eth0</code>
+<code>ip addr</code>
 
 You can now log in to your Pi via ssh from your desktop PC, e.g.:
 
@@ -110,7 +80,7 @@ Edit the file /etc/dhcpcd.conf:
 
 Here is an example /etc/dhcpcd.conf with static IP:
 ```
-interface eth0
+interface enxb827eb123456
 static ip_address=10.1.2.50/24	
 static routers=10.1.2.1
 static domain_name_servers=8.8.8.8 8.8.4.4
