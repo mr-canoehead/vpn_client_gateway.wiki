@@ -83,7 +83,7 @@ Here is an example /etc/dhcpcd.conf with static IP:
 interface enxb827eb123456
 static ip_address=10.1.2.50/24	
 static routers=10.1.2.1
-static domain_name_servers=8.8.8.8 8.8.4.4
+static domain_name_servers=209.222.18.222 209.222.18.218
 ```
 
 <i>*Note: modify the settings to match your network.</i>
