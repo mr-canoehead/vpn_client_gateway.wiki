@@ -146,7 +146,7 @@ Acknowledge both prompts. The iptables rules are now saved and will be re-loaded
 
 Run the firewall configuration script to load the iptables rules. You'll find the script in the folder vpn_client_gateway-master/fw:
 
-`./fw-config`
+`vpn_client_gateway-master/fw/fw-config`
 
 <img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: the firewall rules include a 'killswitch' that blocks network traffic if the VPN connection drops. If your VPN connection is not working when you load the firewall rules, your Pi won't be able to connect to the internet. Please refer to the [Kill Switch feature](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Kill-Switch-feature) page for additional information.</i>
 
