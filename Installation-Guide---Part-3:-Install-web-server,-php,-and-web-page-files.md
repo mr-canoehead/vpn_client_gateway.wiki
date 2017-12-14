@@ -68,7 +68,7 @@ www-data ALL=(root) NOPASSWD: /bin/su
 <h2>Install VPN gateway management web page files</h2>
 Copy the managment web page files to /var/www/html:
 
-<code>sudo cp -rp www/* /var/www/html/</code>
+<code>sudo cp -rp vpn_client_gateway-master/www/* /var/www/html/</code>
 
 Change ownership of the vpnmgmt directory:
 
