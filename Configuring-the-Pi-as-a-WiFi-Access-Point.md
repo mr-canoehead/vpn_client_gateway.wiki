@@ -139,9 +139,9 @@ That's it, now reboot your Pi:
 
 `sudo reboot`
 
-<h2>Configure the firewall</b>
-
 <img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: you will not be able to connect to the new wireless network until you configure the firewall to allow wireless network traffic</i>
+
+<h2>Configure the firewall</b>
 
 Check the VPN Client Gateway management web page to verify that VPN is enabled.
 
