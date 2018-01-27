@@ -147,7 +147,7 @@ Check the VPN Client Gateway management web page to verify that VPN is enabled.
 
 Run the firewall configuration script which is included with the project files:
 
-`./vpn_client_gateway-master/fw/fw-config-multinet`
+`./vpn_client_gateway-master/fw/fw-config`
 
 Choose "Configure the firewall rules"
 
