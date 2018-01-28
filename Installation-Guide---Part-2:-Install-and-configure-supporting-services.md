@@ -152,7 +152,7 @@ Run the firewall configuration script to load the iptables rules. You'll find th
 
 For additional information on iptables, refer to [Additional Information: Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules).
 
-<h2>Enable IP forwarding and disable IPV6</h2>
+<h2>Enable IP forwarding</h2>
 Edit sysctl.conf:
 
 `sudo nano /etc/sysctl.conf`
@@ -162,12 +162,7 @@ Uncomment the following setting:
 net.ipv4.ip_forward = 1
 ```
 
-Add the following line:
-```
-net.ipv6.conf.all.disable_ipv6=1
-```
-
-To enable the changes, run the following command:
+To enable the change, run the following command:
 
 `sudo sysctl -p /etc/sysctl.conf`
 
