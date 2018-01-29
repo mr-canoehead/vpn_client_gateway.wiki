@@ -1,6 +1,66 @@
 The standard setup assumes that you are using [Private Internet Access](https://www.privateinternetaccess.com/) as your VPN provider. It is possible to modify the system to support other OpenVPN providers by creating the appropriate vpnservers.xml and server.conf files.
 
-##PureVPN##
+<h2>Mullvad</h2>
+
+Configuration files for the [Mullvad VPN](https://www.mullvad.net/) service are included with the project, they can be found in the following folder:
+
+`www/vpnmgmt/vpn_providers/mullvad`
+
+To use these files, copy them to the appropriate folders:
+
+```
+cp vpnservers.xml /var/www/html/vpnmgmt/vpnservers.xml
+cp server.conf /etc/openvpn/server.conf
+```
+
+Remember to change the ownership of server.conf so that the scripts can modify the VPN server name you're connecting to:
+
+`sudo chown www-data:www-data /etc/openvpn/server.conf`
+
+Create the file `/etc/openvpn/auth.txt`. This file will contain your Mullvad login credentials:
+
+`sudo nano /etc/openvpn/auth.txt`
+
+Sample contents:
+```
+1929892142949189
+abcdefg
+```
+The first line is your Mullvad account number, the second line is your password.
+
+You will need to obtain the `mullvad_ca.crt` certificate and `mullvad_crl.pem` certificate revocation list from Mullvad, these files should be copied to `/etc/openvpn/`. These files are included with the Linux configuration files provided by Mullvad:
+
+go to https://mullvad.net/en/download/config/, enter your Mullvad account number, and choose the following options:
+- Platform: Linux
+- Region: All
+- Port: Default (UDP)
+
+click 'Download', extract the downloaded file and copy `mullvad_ca.crt` and `mullvad_crl.pem` to `/etc/openvpn` on the VPN Client Gateway.
+
+Restart the openvpn service:
+
+`sudo service openvpn restart`
+
+openvpn should connect to Mullvad's VPN server using the credentials you configured in `/etc/openvpn/auth.txt`
+
+If you have issues connecting, try running openvpn manually by doing the following:
+
+1) change directory to /etc/openvpn:
+
+`cd /etc/openvpn`
+
+2) stop the openvpn service
+
+`sudo service openvpn stop`
+
+3) run openvpn:
+
+`sudo openvpn --config server.conf`
+
+openvpn will output a log of its connection sequence, any errors should be displayed.
+
+<h2>PureVPN</h2>
+
 Configuration files for the [PureVPN](https://www.purevpn.com) service are included with the project, they can be found in the following folder:
 
 `www/vpnmgmt/vpn_providers/purevpn`
@@ -32,7 +92,7 @@ You will need to obtain the ca.crt certificate and Wdc.key keyfile from PureVPN,
 
 `wget https://s3-us-west-1.amazonaws.com/heartbleed/linux/linux-files.zip`
 
-##Newshosting##
+<h2>Newshosting</h2>
 
 Patrick Gr&uuml;tter has prepared configuration files that work with the [Newshosting](https://www.newshosting.com/) VPN service. These are included with the project files in the following folder:
 
@@ -63,7 +123,7 @@ The first line is your user name, the second line is your password.
 
 You will need to obtain the vpn.crt certificate from Newshosting, this file should be copied to /etc/openvpn/vpn.crt
 
-##NordVPN##
+<h2>NordVPN</h2>
 
 Robert McLellan has prepared configuration files that work with the [NordVPN](https://www.nordvpn.com/) VPN service. These are included with the project files in the following folder:
 
@@ -103,5 +163,5 @@ You will need to obtain the various certificates from NordVPN, these files shoul
 
 I've added a new bash script (in my fork, not yet merged) to update the NordVPN servers as they appear to be changing constantly.  In order to update the servers run /var/www/vpnmgmt/vpn_providers/nordvpn/vpn_update.sh as sudo.
 
-##Other VPN providers##
+<h2>Other VPN providers</h2>
 If you modify this project to work with other OpenVPN providers, please let me know so that we can incorporate the configuration files into the project and update the wiki.
