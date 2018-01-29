@@ -1,5 +1,7 @@
 The standard setup assumes that you are using [Private Internet Access](https://www.privateinternetaccess.com/) as your VPN provider. It is possible to modify the system to support other OpenVPN providers by creating the appropriate vpnservers.xml and server.conf files.
 
+The following OpenVPN service providers have been tested with the VPN Client Gateway, and their respective configuration files are included with the project:
+
 <h2>Mullvad</h2>
 
 Configuration files for the [Mullvad VPN](https://www.mullvad.net/) service are included with the project, they can be found in the following folder:
