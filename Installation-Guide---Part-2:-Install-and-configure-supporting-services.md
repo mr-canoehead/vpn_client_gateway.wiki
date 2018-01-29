@@ -112,7 +112,24 @@ following command:
 
 Any openvpn connection errors will be shown.
 
+If you have issues connecting, try running openvpn manually by doing the following:
+
+change directory to /etc/openvpn:
+
+`cd /etc/openvpn`
+
+stop the openvpn service
+
+`sudo service openvpn stop`
+
+run openvpn manually:
+
+`sudo openvpn --config server.conf`
+
+openvpn will output a log of its connection sequence, any errors should be displayed.
+
 <h2>Configure logrotate</h2>
+
 To prevent log files from eating up disk space, we'll use <b>logrotate</b>. This service comes pre-installed in the Raspbian build. Edit the logrotate configuration file:
 
 `sudo nano /etc/logrotate.conf`
