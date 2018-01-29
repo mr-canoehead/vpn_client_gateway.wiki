@@ -8,8 +8,9 @@ After a recent router upgrade I decided to port the solution to the Raspberry Pi
 
 Using this guide and the associated files you can set up your own VPN client gateway running on a Raspberry Pi.
 
-> Note: to date this solution has only been tested with the following VPN providers:
+Note: to date this solution has been tested with the following VPN providers:
 > - Private Internet Access
+> - Mullvad
 > - PureVPN
 > - Newshosting
 > - NordVPN
@@ -19,7 +20,7 @@ Using this guide and the associated files you can set up your own VPN client gat
 ## Requirements
 
 + Raspberry Pi B, B+, or 2B
-+ VPN account (Private Internet Access, PureVPN, Newshosting VPN, or NordVPN)
++ VPN account (Private Internet Access, Mullvad, PureVPN, Newshosting VPN, or NordVPN)
 + 8GB (suggested minimum) SD card
 + Raspbian operating system image
 + USB keyboard
