@@ -2,7 +2,7 @@ This installation guide steps you through the process of setting up a VPN Client
 
 Before you get started, make sure you have the following ready:
 + Raspberry Pi B or B+
-+ Private Internet Access or Newshosting VPN account
++ Account with an OpenVPN service provider (Private Internet Access, Mullvad, PureVPN, Newshosting, or NordVPN)
 + 8GB (suggested minimum) SD card
 + Raspbian Stretch Lite (2017-11-29) operating system image
 + USB keyboard + mouse
