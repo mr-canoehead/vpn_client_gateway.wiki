@@ -86,7 +86,7 @@ static routers=10.1.2.1
 static domain_name_servers=209.222.18.222 209.222.18.218
 ```
 
-<i>*Note: modify the settings to match your network.</i>
+<i>*Note: modify the settings to match your network. You should use your VPN provider's DNS servers for the domain_name_servers setting.</i>
 
 Reboot the Pi:
 
