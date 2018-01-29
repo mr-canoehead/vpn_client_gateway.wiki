@@ -19,6 +19,10 @@ Remember to change the ownership of server.conf so that the scripts can modify t
 
 `sudo chown www-data:www-data /etc/openvpn/server.conf`
 
+Update `/etc/dhcpcd.conf` with Mullvad's public non-logging DNS server. The `domain_name_servers` line should look like this:
+
+`static domain_name_servers=193.138.219.228`
+
 Create the file `/etc/openvpn/auth.txt`. This file will contain your Mullvad login credentials:
 
 `sudo nano /etc/openvpn/auth.txt`
