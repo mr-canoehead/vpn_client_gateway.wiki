@@ -1,7 +1,7 @@
 This installation guide steps you through the process of setting up a VPN Client Gateway on a Raspberry Pi. If you intend to run the Pi-hole ad blocking service on your Pi as well, please refer to the additional information page [Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker).
 
 Before you get started, make sure you have the following ready:
-+ Raspberry Pi B or B+
++ Raspberry Pi B or B+, 2B, 3B, or 3B+
 + Account with an OpenVPN service provider (Private Internet Access, Mullvad, PureVPN, Newshosting, or NordVPN)
 + 8GB (suggested minimum) SD card
 + Raspbian Stretch Lite (2018-03-13) operating system image
