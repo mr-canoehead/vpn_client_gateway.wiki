@@ -64,7 +64,7 @@ Sample contents:
 p8213552
 svpa214S
 ```
-The first line is your user name, the second line is your password.
+The first line is your user name, the second line is your password. Make sure that there are no trailing spaces on either line as this will cause authentication to fail.
 
 Make the file read/writeable only by root:
 
