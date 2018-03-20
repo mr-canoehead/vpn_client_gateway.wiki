@@ -24,11 +24,11 @@ card will now appear with a disk name, e.g. /dev/sdd
 
 Now write the Raspbian image to the SD card:
 
-<code>sudo dd bs=4M if=2017-02-16-raspbian-jessie-lite.img of=/dev/sdd</code>
+<code>sudo dd bs=4M if=2018-03-13-raspbian-jessie-lite.img of=/dev/sdd status=progress</code>
 
 If the write fails, try using a 1M block size. This will take significantly longer:
 
-<code>sudo dd bs=1M if=2017-02-16-raspbian-jessie-lite.img of=/dev/sdd</code>
+<code>sudo dd bs=1M if=2017-02-16-raspbian-jessie-lite.img of=/dev/sdd status=progress</code>
 
 This operation will take several minutes to complete.
 
