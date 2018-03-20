@@ -4,7 +4,7 @@ Before you get started, make sure you have the following ready:
 + Raspberry Pi B or B+
 + Account with an OpenVPN service provider (Private Internet Access, Mullvad, PureVPN, Newshosting, or NordVPN)
 + 8GB (suggested minimum) SD card
-+ Raspbian Stretch Lite (2017-11-29) operating system image
++ Raspbian Stretch Lite (2018-03-13) operating system image
 + USB keyboard + mouse
 
 The installation guide is divided into the following four parts:
