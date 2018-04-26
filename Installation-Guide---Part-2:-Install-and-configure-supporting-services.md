@@ -4,7 +4,7 @@ Now that the base OS is installed, we will install and configure the supporting 
 
 The DNS forwarder will accept DNS requests from clients and forward them to real name servers (e.g. Google's 8.8.8.8). This will prevent DNS leaks when clients are using the Pi as a router/gateway. We'll use <b>dnsmasq</b> as our DNS forwarder for this project:
 
-`sudo apt-get install -y dnsmasq`
+`sudo apt install -y dnsmasq`
 
 Edit /etc/dnsmasq.conf:
 
@@ -40,7 +40,7 @@ https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers
 
 Install openvpn:
 
-`sudo apt-get install -y openvpn`
+`sudo apt install -y openvpn`
 
 Download the openvpn configuration files from the Private Internet Access site:
 
