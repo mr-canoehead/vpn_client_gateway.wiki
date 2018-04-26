@@ -3,11 +3,11 @@ switching between VPN servers via a web page.
 <h2>Install the web server</h2>
 We'll use the <b>lighttpd</b> web server for this project:
 
-`sudo apt-get install -y lighttpd`
+`sudo apt install -y lighttpd`
 
 In order to run scripts via the web server, we'll use php:
 
-`sudo apt-get install -y php-common php-cgi php php-curl php-xml`
+`sudo apt install -y php-common php-cgi php php-curl php-xml`
 
 Enable the php CGI module in lighttpd:
 
