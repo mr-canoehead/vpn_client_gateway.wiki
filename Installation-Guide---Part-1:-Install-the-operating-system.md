@@ -98,11 +98,11 @@ After the Pi has rebooted, verify that the static IP address is being used.
 <h2>Update Raspbian</h2>
 Run the following commands to update the Raspbian OS and supporting software to the latest release:
 
-<code>sudo apt-get update</code>
+<code>sudo apt update</code>
 
-<code>sudo apt-get upgrade</code>
+<code>sudo apt upgrade</code>
 
-The upgrade operation will take several minutes to complete
+The upgrade operation may take several minutes to complete
 
 <hr>
 
