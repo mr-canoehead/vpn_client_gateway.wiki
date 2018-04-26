@@ -159,7 +159,7 @@ The firewall configuration script uses the <b>iptables-persistent</b> utility to
 
 Install iptables-persistent:
 
-`sudo apt-get install -y iptables-persistent`
+`sudo apt install -y iptables-persistent`
 
 During the installation, the program will prompt you to save the current iptables rules (ipV4 and ipV6).
 Acknowledge both prompts. The iptables rules are now saved and will be re-loaded at boot time.
