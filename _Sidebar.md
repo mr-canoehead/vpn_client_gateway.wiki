@@ -29,6 +29,7 @@
  + [Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker)
  + [IPv6 DNS & traffic leaks](https://github.com/mr-canoehead/vpn_client_gateway/wiki/IPv6-DNS-&-traffic-leaks)
  + [Kill Switch feature](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Kill-Switch-feature)
+ + [Port forwarding](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Port-forwarding)
  + [Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules)
  + [Configuring the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
  + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
