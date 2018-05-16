@@ -77,6 +77,11 @@ Now restart the ddclient service:
 
 Your hostname should now resolve to the external IP address of your current VPN session.
 
+## JSON query tool
+The port forwarding script uses <b>jq</b> to process the JSON file returned by the PIA API. Install the `jq` package:
+
+`sudo apt install -y jq`
+
 ## Port forwarding firewall rules
 The VPN Client Gateway will continue to block all incoming connections until you configure the firewall rules to support port forwarding.
 
