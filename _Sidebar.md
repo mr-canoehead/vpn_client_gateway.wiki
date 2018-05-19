@@ -34,6 +34,7 @@
  + [Configuring the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
  + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
  + [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers)
+ + [VPN Client Gateway status monitor](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Client-Gateway-status-monitor)
  + [OSMC installation notes](https://github.com/mr-canoehead/vpn_client_gateway/wiki/OSMC-installation-notes)
  + [SOCKS Proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
 
