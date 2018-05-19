@@ -22,7 +22,7 @@ The status monitor uses the `dig` program to test DNS lookups, this program is p
 
 `sudo apt install -y dnsutils`
 
-The status monitor script and its systemd service file are included with the project files. You can find them in the `vpncgw_monitor` folder. To set up the status monitor script as a service, copy the script to the `/usr/local/bin` directory:
+The status monitor script and its systemd unit file are included with the project files. You can find them in the `vpncgw_monitor` folder. To set up the status monitor script as a service, copy the script to the `/usr/local/bin` directory:
 
 `sudo cp vpncgw_status_monitor.py /usr/local/bin`
 
