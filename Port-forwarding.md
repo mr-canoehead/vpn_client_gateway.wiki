@@ -3,7 +3,7 @@ Port forwarding allows computers on the internet to connect to a service on your
 1) forwarding http requests to a fixed port on an internal server running an http server, thus making a simple web page accessible via the internet
 2) forwarding traffic to the listening port of <b>transmission-daemon</b> running on an intenal server, thus allowing it to seed torrents to peers.
 	
-I have included scripts for setting up these two scenarios in the project files, you can find them in the `fw/port_forwarding` folder.
+I have included scripts for setting up these two scenarios in the project files, you can find them in the `fw/port_forwarding` folder. The `port_forwarding.sh` script contains a number of settings that you must modify to match your implementation.
 
 Before configuring port forwarding, you must re-run the `fw-config` script and <b>allow local network access from the VPN Client Gateway</b>. If you don't allow local network access, port forwarding traffic will be blocked.
 
