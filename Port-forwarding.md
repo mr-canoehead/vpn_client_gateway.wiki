@@ -136,7 +136,7 @@ Install ssmtp:
 
 Update the configuation file with your GMail credentials:
 
-`sudo nano /etc/ssmtp.conf`
+`sudo nano /etc/ssmtp/ssmtp.conf`
 
 ```bash
 #
@@ -144,7 +144,7 @@ Update the configuation file with your GMail credentials:
 #
 # The person who gets all mail for userids < 1000
 # Make this empty to disable rewriting.
-root=postmaster
+#root=postmaster
 
 # The place where the mail goes. The actual machine name is required no 
 # MX records are consulted. Commonly mailhosts are named mail.domain.com
