@@ -168,6 +168,10 @@ AuthUser=<yourgmailaddress>@gmail.com
 AuthPass=<yourgmailpassword>
 UseTLS=YES
 ```
+Change the permissions on the configuration file so that it can only be read by root; this prevents other users from viewing your GMail credentials:
+
+`sudo chmod 600 /etc/ssmtp/ssmtp.conf`
+
 Note that when you first attempt to send a notification via smtp, Google will alert you via email asking if you want 'less secure applications' to be able to send mail using your account. You'll need to acknowledge this before notifications can be sent from your VPN Client Gateway.
 
 You need to modify the port forwarding script with the relevant email addresses and Gmail authentication user/password.
