@@ -52,6 +52,10 @@ sudo service vpncgw_monitor status
 
 The status monitor will write to the file `/tmp/vpncgw_status.json`.
 
+A simple web page that displays the contents of the status file is included with the project, you can access it via the url:
+http://10.1.2.50/vpncgw_status.html
+
+
 
 
 
