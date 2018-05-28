@@ -90,6 +90,8 @@ auth sha1
 tls-client
 remote-cert-tls server
 auth-user-pass auth.txt
+auth-retry nointeract
+pull-filter ignore "auth-token"
 comp-lzo
 verb 1
 reneg-sec 0
