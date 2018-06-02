@@ -28,11 +28,11 @@ The status monitor script and its systemd unit file are included with the projec
 
 now copy the systemd unit file to the appropriate location:
 
-`sudo cp vpncgw_status_monitor.service /lib/systemd/system`
+`sudo cp vpncgw_status_monitor.service /etc/systemd/system`
 
 set the permissions on the unit file:
 
-`sudo chmod 644 /lib/systemd/system/vpncgw_status_monitor.service`
+`sudo chmod 644 /etc/systemd/system/vpncgw_status_monitor.service`
 
 to enable the service, issue the following commands:
 
