@@ -155,7 +155,7 @@ The firewall used by Raspbian is configured using <b>iptables</b>. It allows or 
 
 Extract the files:
 
-<code>unzip master.zip</code>
+<code>unzip vpn_client_gateway-master.zip</code>
 
 The firewall configuration script uses the <b>iptables-persistent</b> utility to save the firewall rules so that they persist across reboots.
 
