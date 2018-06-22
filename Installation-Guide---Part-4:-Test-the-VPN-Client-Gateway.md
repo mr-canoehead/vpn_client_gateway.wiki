@@ -1,3 +1,5 @@
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Contributors: please read the [Code Freeze Notice](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Code-Freeze-Notice)!</i>
+
 On a client device (tablet or PC) set the gateway and DNS server to the IP address of the Pi, e.g. 10.1.2.50
 Open a browser and access the following URL:
 
