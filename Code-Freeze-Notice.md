@@ -6,4 +6,4 @@ The project is undergoing a significant development effort that includes:
 - implementing Websockets for status update / server change notifications
 - switching web servers from lighttpd to nginx
 
-* Pull requests to fix Severity 1 issues will be considered. A Severity 1 issue is one that affects critical functionality or critical data, and does not have a workaround. Examples of a Severity 1 issue are: unsuccessful installation, complete failure of a major feature.
+\* Pull requests to fix Severity 1 issues will be considered. A Severity 1 issue is one that affects critical functionality or critical data, and does not have a workaround. Examples of a Severity 1 issue are: unsuccessful installation, complete failure of a major feature.
