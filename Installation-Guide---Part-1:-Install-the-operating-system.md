@@ -1,3 +1,5 @@
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Contributors: please read the [Code Freeze Notice](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Code-Freeze-Notice)!</i>
+
 <h2>Prepare the SD card</h2>
 The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Stretch Lite (2018-04-18) image; links are provided at the following website:
 
