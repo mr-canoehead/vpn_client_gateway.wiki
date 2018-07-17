@@ -94,7 +94,7 @@ Restart the nginx service:
 
 `sudo service nginx restart`
 
-### Application server
+## Application server
 The VPN Client Gateway application is now a Python Flask app that is served by Gunicorn ( a WSGI HTTP server).
 
 Install the Python package installation tool:
@@ -133,7 +133,7 @@ Install the VPN Client Gateway application files:
 
 `sudo tar -xvf optfiles.tgz -C /opt/vpncgw`
 
-Create the Python application config file:
+Create the systemd unit file for the VPN Client Gateway application:
 
 `sudo nano /etc/systemd/system/vpncgw.service`
 
@@ -162,6 +162,7 @@ PrivateTmp = true
 [Install]
 WantedBy = multi-user.target
 ```
+### Activate the new service
 
 Reload the systemd manager config:
 
@@ -178,7 +179,3 @@ Start the service:
 The VPN Client Gateway should now be up and running. To access it, point your web browser to the server's url, e.g.:
 
 `http://10.1.2.50`
-
-
-
-
