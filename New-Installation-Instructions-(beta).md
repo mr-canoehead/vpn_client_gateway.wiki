@@ -1,9 +1,9 @@
 <img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>These installation instructions are for an upcoming release of the VPN Client Gateway, and should not be used for the current release. They were tested using Raspbian Stretch Lite 2018-06-27.</i>
 
-### Initial setup
+## Initial setup
 There is no change to the initial setup instructions; follow the existing installation guide, stopping at Part 3 (Install web server, php, and web page files). This is where the new installation procedure diverges.
 
-### Management interface
+## Management interface
 For the new status monitor we need to enable the openvpn management interface. This is done by adding the `management` directive to the openvpn config file. Edit `/etc/openvpn/server.conf` and add the following line:
 
 `management 0.0.0.0 7505`
@@ -21,7 +21,7 @@ Try the `state` and `status` commands. To exit the management interface, use `ex
 
 Make sure you don't leave any management interface sessions open as it only supports one session at a time; any other concurrent connection attempts will block (including the status monitor script).
 
-### sudo permissions
+## sudo permissions
 The application needs permission to perform various tasks such as managing the openvpn service. These permissions are granted by creating a sudoers file:
 
 `sudo nano /etc/sudoers.d/sudoers`
@@ -38,7 +38,7 @@ www-data ALL=(root) NOPASSWD: /sbin/iptables-save
 www-data ALL=(root) NOPASSWD: /bin/su
 ```
 
-### dnsutils
+## dnsutils
 The status monitor script uses the `dig` command to test DNS queries, `dig` is included in the `dnsutils` package:
 
 `sudo apt install -y dnsutils`
@@ -162,9 +162,7 @@ PrivateTmp = true
 [Install]
 WantedBy = multi-user.target
 ```
-### Activate the new service
-
-Reload the systemd manager config:
+Reload the systemd manager config to pick up the change:
 
 `sudo systemctl daemon-reload`
 
