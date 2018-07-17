@@ -43,7 +43,7 @@ The status monitor script uses the `dig` command to test DNS queries, `dig` is i
 
 `sudo apt install -y dnsutils`
 
-### Web server
+## Web server
 The new release uses `nginx` due to its built-in support for WebSockets:
 
 `sudo apt install -y nginx`
