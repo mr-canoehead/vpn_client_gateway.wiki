@@ -107,7 +107,9 @@ Install the system monitoring package:
 
 Install `lxml`:
 
-`sudo apt-get install python3-lxml`
+`sudo apt-get install libxml2-dev libxslt-dev python-dev`
+
+'sudo pip install lxml' (this may take several minutes to complete)
 
 Install the Gunicorn WSGI server:
 
