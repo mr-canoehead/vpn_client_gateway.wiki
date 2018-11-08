@@ -105,6 +105,10 @@ Install the system monitoring package:
 
 `sudo pip install psutil`
 
+Install `lxml`:
+
+`sudo apt-get install python3-lxml`
+
 Install the Gunicorn WSGI server:
 
 `sudo apt install -y gunicorn`
@@ -131,37 +135,12 @@ Change ownership of the directory to www-data:
 
 Install the VPN Client Gateway application files:
 
-`sudo tar -xvf optfiles.tgz -C /opt/vpncgw`
+`sudo cp -R vpn_client_gateway-flask_app/application/* /opt/vpncgw`
 
-Create the systemd unit file for the VPN Client Gateway application:
+Install the systemd unit file for the VPN Client Gateway application:
 
-`sudo nano /etc/systemd/system/vpncgw.service`
+`sudo cp vpn_client_gateway-flask_app/application/vpncgw.service /etc/systemd/system`
 
-The contents should be:
-```
-[Unit]
-Description = VPN Client Gateway
-After = network.target
-
-[Service]
-PermissionsStartOnly = true
-PIDFile = /run/vpncgw/vpncgw.pid
-User = www-data
-Group = www-data
-WorkingDirectory = /opt/vpncgw
-ExecStartPre = /bin/mkdir /run/vpncgw
-ExecStartPre = /bin/chown -R www-data:www-data /run/vpncgw
-ExecStart = /usr/bin/env gunicorn vpncgw:application --worker-class eventlet -w 1 -b 0.0.0.0:8000 --pid /run/vpncgw/vpncgw.pid
-# make an ajax request to kick-start the status updater thread
-ExecStartPost = /opt/vpncgw/ajax_request.sh
-ExecReload = /bin/kill -s HUP $MAINPID
-ExecStop = /bin/kill -s TERM $MAINPID
-ExecStopPost = /bin/rm -rf /run/vpncgw
-PrivateTmp = true
-
-[Install]
-WantedBy = multi-user.target
-```
 Reload the systemd manager config to pick up the change:
 
 `sudo systemctl daemon-reload`
