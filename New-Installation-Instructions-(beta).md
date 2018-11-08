@@ -1,4 +1,4 @@
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>These installation instructions are for an upcoming release of the VPN Client Gateway, and should not be used for the current release. They were tested using Raspbian Stretch Lite 2018-06-27.</i>
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>These installation instructions are for an upcoming release of the VPN Client Gateway, and should not be used for the current release. They were tested using Raspbian Stretch Lite 2018-10-09.</i>
 
 ## Initial setup
 There is no change to the initial setup instructions; follow the existing installation guide, stopping at Part 3 (Install web server, php, and web page files). This is where the new installation procedure diverges.
@@ -50,7 +50,7 @@ The new release uses `nginx` due to its built-in support for WebSockets:
 
 Install the project's web page files:
 
-`sudo tar -xvf htmlfiles.tgz -C /var/www/html`
+`cp -R vpn_client_gateway_flask-app/www/* /var/www/html`
 
 Create the nginx site configuration file:
 
