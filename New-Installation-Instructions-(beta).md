@@ -50,39 +50,13 @@ The new release uses `nginx` due to its built-in support for WebSockets:
 
 Install the project's web page files:
 
-`cp -R vpn_client_gateway_flask-app/www/* /var/www/html`
+`cp -R vpn_client_gateway-flask_app/www/* /var/www/html`
 
-Create the nginx site configuration file:
+Install the nginx site configuration file:
 
-`sudo nano /etc/nginx/sites-available/vpncgw.conf`
+`sudo cp vpn_client_gateway-flask_app/config/vpncgw.conf  /etc/nginx/sites-available`
 
-The contents should be as follows:
-
-```
-server {
-        listen       80;
-        server_name  vpncgw;
-        #access_log   logs/vpncgw;
-
-	# serve static files
-        location / {
-                root  /var/www/html;
-            }
-        location /vpncgw.ajax {
-                proxy_pass      http://127.0.0.1:8000;
-        }
-        location /socket.io {
-                include proxy_params;
-                proxy_http_version 1.1;
-                proxy_buffering off;
-                proxy_set_header Upgrade $http_upgrade;
-                proxy_set_header Connection "Upgrade";
-                proxy_pass http://127.0.0.1:8000/socket.io;
-        }
-}
-```
-
-To enable the site, create a link to the site configuration file:
+To enable the website, create a link to the site configuration file:
 
 `sudo ln -s /etc/nginx/sites-available/vpncgw.conf /etc/nginx/sites-enabled/vpncgw.conf`
 
@@ -95,7 +69,7 @@ Restart the nginx service:
 `sudo service nginx restart`
 
 ## Application server
-The VPN Client Gateway application is now a Python Flask app that is served by Gunicorn ( a WSGI HTTP server).
+The VPN Client Gateway application is now a Python Flask app that is served by Gunicorn (a WSGI HTTP server).
 
 Install the Python package installation tool:
 
@@ -105,13 +79,17 @@ Install the system monitoring package:
 
 `sudo pip install psutil`
 
-Install `lxml`:
+Install the `lxml` XML toolkit:
+
+prerequisites:
 
 `sudo apt-get install libxml2-dev libxslt-dev python-dev`
 
-'sudo pip install lxml' (this may take several minutes to complete)
+toolkit:
 
-Install the Gunicorn WSGI server:
+'sudo pip install lxml' (note - this may take several minutes to complete)
+
+Install the Gunicorn 'Green Unicorn' WSGI HTTP server:
 
 `sudo apt install -y gunicorn`
 
@@ -141,7 +119,7 @@ Install the VPN Client Gateway application files:
 
 Install the systemd unit file for the VPN Client Gateway application:
 
-`sudo cp vpn_client_gateway-flask_app/application/vpncgw.service /etc/systemd/system`
+`sudo cp vpn_client_gateway-flask_app/config/vpncgw.service /etc/systemd/system`
 
 Reload the systemd manager config to pick up the change:
 
