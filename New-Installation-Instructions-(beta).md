@@ -72,7 +72,7 @@ Restart the nginx service:
 `sudo service nginx restart`
 
 ## Application server
-The VPN Client Gateway application is now a Python Flask app that is served by Gunicorn (a WSGI HTTP server).
+The VPN Client Gateway application is now a Python Flask app that is served by Gunicorn 'Green Unicorn' (a WSGI HTTP server).
 
 Install the Python package installation tool:
 
@@ -90,7 +90,7 @@ prerequisites:
 
 toolkit:
 
-'sudo pip install lxml' (note - this may take several minutes to complete)
+`sudo pip install lxml` (note - this may take several minutes to complete)
 
 Install the Gunicorn 'Green Unicorn' WSGI HTTP server:
 
@@ -132,7 +132,7 @@ Enable the new service:
 
 `sudo systemctl enable vpncgw`
 
-Start the service:
+Start the VPN Client Gateway service:
 
 `sudo service vpncgw start`
 
