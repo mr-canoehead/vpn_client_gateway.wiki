@@ -3,11 +3,14 @@
 ## Initial setup
 There is no change to the initial setup instructions; follow the existing installation guide, stopping at Part 3 (Install web server, php, and web page files). This is where the new installation procedure diverges.
 
-## Management interface
-For the new status monitor we need to enable the openvpn management interface. This is done by adding the `management` directive to the openvpn config file. Edit `/etc/openvpn/server.conf` and add the following line:
+## OpenVPN management interface
+The status monitor script queries status information via the OpenVPN management interface. To enable the management interface, add the `management` directive to the openvpn config file. Edit the configuration file:
+
+`sudo nano /etc/openvpn/server.conf`
+
+add the following line:
 
 `management 0.0.0.0 7505`
-
 
 Now restart the openvpn service:
 
