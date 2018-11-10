@@ -23,6 +23,13 @@ Restart the nginx service:
 
 `sudo service nginx restart`
 
+Now test the web server by accessing the following URL in a browser:
+
+`http://10.1.2.50/index.nginx-debian.html`
+
+Make sure to use the correct IP address for your Raspberry Pi. Your browser should display the <b>'Welcome to nginx!'</b> message.
+
+
 ## Install the application server
 The VPN Client Gateway application is a Python Flask app that is served by Gunicorn 'Green Unicorn' (a WSGI HTTP server).
 
