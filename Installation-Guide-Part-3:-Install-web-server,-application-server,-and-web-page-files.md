@@ -1,22 +1,5 @@
-## sudo permissions
-The application needs permission to perform various tasks such as managing the openvpn service. These permissions are granted by creating a sudoers file:
-
-`sudo nano /etc/sudoers.d/sudoers`
-
-The contents should be:
-
-```
-www-data ALL=(root) NOPASSWD: /usr/sbin/service
-www-data ALL=(root) NOPASSWD: /usr/bin/tail
-www-data ALL=(root) NOPASSWD: /usr/sbin/update-rc.d
-www-data ALL=(root) NOPASSWD: /sbin/shutdown
-www-data ALL=(root) NOPASSWD: /sbin/iptables
-www-data ALL=(root) NOPASSWD: /sbin/iptables-save
-www-data ALL=(root) NOPASSWD: /bin/su
-```
-
-## Web server
-The new release uses `nginx` due to its built-in support for WebSockets:
+## Install the web server
+The VPN Client Gateway now uses `nginx` due to its built-in support for WebSockets:
 
 `sudo apt install -y nginx`
 
@@ -40,8 +23,8 @@ Restart the nginx service:
 
 `sudo service nginx restart`
 
-## Application server
-The VPN Client Gateway application is now a Python Flask app that is served by Gunicorn 'Green Unicorn' (a WSGI HTTP server).
+## Install the application server
+The VPN Client Gateway application is a Python Flask app that is served by Gunicorn 'Green Unicorn' (a WSGI HTTP server).
 
 Install the Python package installation tool:
 
@@ -106,6 +89,8 @@ Enable the new service:
 Start the VPN Client Gateway service:
 
 `sudo service vpncgw start`
+
+## The setup is complete!
 
 The VPN Client Gateway should now be up and running. To access it, point your web browser to the server's url, e.g.:
 
