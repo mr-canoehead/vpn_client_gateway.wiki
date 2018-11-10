@@ -99,6 +99,7 @@ verb 1
 reneg-sec 0
 crl-verify crl.rsa.2048.pem
 ca ca.rsa.2048.crt
+management 0.0.0.0 7505
 ```
 
 Change ownership of the openvpn configuration file:
