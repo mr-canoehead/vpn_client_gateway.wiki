@@ -38,7 +38,7 @@ Install the `lxml` XML toolkit:
 
 prerequisites:
 
-`sudo apt-get install libxml2-dev libxslt-dev python-dev`
+`sudo apt install -y libxml2-dev libxslt-dev python-dev`
 
 toolkit:
 
