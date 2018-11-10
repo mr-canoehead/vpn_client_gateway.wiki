@@ -53,7 +53,7 @@ The new release uses `nginx` due to its built-in support for WebSockets:
 
 Install the project's web page files:
 
-`cp -R vpn_client_gateway-flask_app/www/* /var/www/html`
+`sudo cp -R vpn_client_gateway-flask_app/www/* /var/www/html`
 
 Install the nginx site configuration file:
 
