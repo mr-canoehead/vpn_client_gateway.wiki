@@ -90,7 +90,7 @@ Start the VPN Client Gateway service:
 
 `sudo service vpncgw start`
 
-## The setup is complete!
+## The installation is complete!
 
 The VPN Client Gateway should now be up and running. To access it, point your web browser to the server's url, e.g.:
 
