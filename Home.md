@@ -1,5 +1,3 @@
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Contributors: please read the [Code Freeze Notice](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Code-Freeze-Notice)!</i>
-
 # Introduction
 
 Most VPN service providers offer several servers to connect to around the world. When I first started using a VPN I configured OpenVPN on my main home network router. To change which VPN server I was connecting to I'd edit the OpenVPN server setting on the router admin page and restart the service.
