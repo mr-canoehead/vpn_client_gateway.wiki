@@ -37,6 +37,7 @@ Save the file. To pick up the changes, restart the dnsmasq service:
 <h2> Install dnsutils</h2>
 The status monitor script uses the `dig` command to test DNS queries, `dig` is included in the `dnsutils` package:
 
+
 `sudo apt install -y dnsutils`
 
 <h2>Install openvpn</h2>
