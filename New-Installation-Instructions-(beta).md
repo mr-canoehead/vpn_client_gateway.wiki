@@ -90,7 +90,7 @@ prerequisites:
 
 toolkit:
 
-`sudo pip install lxml` (note - this may take several minutes to complete)
+`sudo pip install lxml` (Note: this command may take up to 15 minutes to finish)
 
 Install the Gunicorn 'Green Unicorn' WSGI HTTP server:
 
