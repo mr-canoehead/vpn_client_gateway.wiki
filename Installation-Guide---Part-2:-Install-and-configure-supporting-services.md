@@ -197,6 +197,21 @@ To enable the change, run the following command:
 
 `sudo sysctl -p /etc/sysctl.conf`
 
-<hr>
+## Configure sudo permissions
+The application needs permission to perform various tasks such as managing the openvpn service. These permissions are granted by creating a sudoers file:
+
+`sudo nano /etc/sudoers.d/sudoers`
+
+The contents should be:
+
+```
+www-data ALL=(root) NOPASSWD: /usr/sbin/service
+www-data ALL=(root) NOPASSWD: /usr/bin/tail
+www-data ALL=(root) NOPASSWD: /usr/sbin/update-rc.d
+www-data ALL=(root) NOPASSWD: /sbin/shutdown
+www-data ALL=(root) NOPASSWD: /sbin/iptables
+www-data ALL=(root) NOPASSWD: /sbin/iptables-save
+www-data ALL=(root) NOPASSWD: /bin/su
+```
 
 [Proceed to Part 3: Install web server, application server, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide-Part-3:-Install-web-server,-application-server,-and-web-page-files)
