@@ -102,7 +102,7 @@ Run the following commands to update the Raspbian OS and supporting software to 
 
 <code>sudo apt update</code>
 
-<code>sudo apt upgrade</code>
+<code>sudo apt upgrade -y</code>
 
 The upgrade operation may take several minutes to complete
 
