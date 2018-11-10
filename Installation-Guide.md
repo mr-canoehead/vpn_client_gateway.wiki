@@ -10,7 +10,7 @@ Before you get started, make sure you have the following ready:
 The installation guide is divided into the following four parts:
 + [Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system)
 + [Part 2: Install and configure supporting services](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services)
-+ [Part 3: Install web server, php, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-3:-Install-web-server,-php,-and-web-page-files)
++ [Part 3: Install web server, application server, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide-Part-3:-Install-web-server,-application-server,-and-web-page-files)
 + [Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
 
 Additional information:
