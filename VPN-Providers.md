@@ -69,7 +69,7 @@ openvpn will output a log of its connection sequence, any errors should be displ
 
 Configuration files for the [PureVPN](https://www.purevpn.com) service are included with the project, they can be found in the following folder:
 
-`/opt/vpncgw/vpn_providers/purevpn`
+`application/vpn_providers/purevpn`
 
 To use these files, copy them to the appropriate folders:
 
@@ -133,12 +133,12 @@ You will need to obtain the vpn.crt certificate from Newshosting, this file shou
 
 Robert McLellan has prepared configuration files that work with the [NordVPN](https://www.nordvpn.com/) VPN service. These are included with the project files in the following folder:
 
-`www/vpnmgmt/vpn_providers/nordvpn`
+`application/vpn_providers/nordvpn`
 
 To use these files, copy them to the appropriate folders:
 
 ```
-cp vpnservers.xml /var/www/vpnmgmt/vpnservers.xml
+cp vpnservers.xml /opt/vpncgw/vpnservers.xml
 cp server.conf /etc/openvpn/server.conf
 ```
 
