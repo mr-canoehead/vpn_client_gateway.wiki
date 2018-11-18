@@ -69,12 +69,12 @@ openvpn will output a log of its connection sequence, any errors should be displ
 
 Configuration files for the [PureVPN](https://www.purevpn.com) service are included with the project, they can be found in the following folder:
 
-`www/vpnmgmt/vpn_providers/purevpn`
+`/opt/vpncgw/vpn_providers/purevpn`
 
 To use these files, copy them to the appropriate folders:
 
 ```
-cp vpnservers.xml /var/www/html/vpnmgmt/vpnservers.xml
+cp vpnservers.xml /opt/vpncgw/vpnservers.xml
 cp server.conf /etc/openvpn/server.conf
 ```
 
