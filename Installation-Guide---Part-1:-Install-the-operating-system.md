@@ -1,5 +1,5 @@
 <h2>Prepare the SD card</h2>
-The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Stretch Lite (2018-10-09) image; links are provided at the following website:
+The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Stretch Lite (2018-11-13) image; links are provided at the following website:
 
 [http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
 
@@ -24,11 +24,11 @@ card will now appear with a disk name, e.g. /dev/sdd
 
 Now write the Raspbian image to the SD card:
 
-<code>sudo dd bs=4M if=2018-10-09-raspbian-jessie-lite.img of=/dev/sdd status=progress</code>
+<code>sudo dd bs=4M if=2018-11-13-raspbian-jessie-lite.img of=/dev/sdd status=progress</code>
 
 If the write fails, try using a 1M block size. This will take significantly longer:
 
-<code>sudo dd bs=1M if=2018-10-09-raspbian-jessie-lite.img of=/dev/sdd status=progress</code>
+<code>sudo dd bs=1M if=2018-11-13-raspbian-jessie-lite.img of=/dev/sdd status=progress</code>
 
 This operation will take several minutes to complete.
 
