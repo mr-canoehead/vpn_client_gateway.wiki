@@ -1,4 +1,7 @@
-[Pi-hole](https://pi-hole.net) is an ad blocker for your home network. The VPN Client Gateway is compatible with Pi-hole, so you can run both services on the same Raspberry Pi.
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Warning: the VPN Client Gateway now uses the nginx web server which conflicts with the lighttpd web server installed by the Pi-hole installation script. The VPN Client Gateway cannot currently be installed on the same Raspberry Pi as Pi-hole. When a working configuration has been developed and tested, these instructions will be updated.</i>
+
+
+[Pi-hole](https://pi-hole.net) is an ad blocker for your home network. <s>The VPN Client Gateway is compatible with Pi-hole, so you can run both services on the same Raspberry Pi.</s>
 
 <h1>Adding Pi-hole to your existing VPN Client Gateway</h1>
 This is very straightforward as Pi-hole has an excellent installer which checks for installed packages and prerequisites. Just run the Pi-hole [one-step automated install script](https://github.com/pi-hole/pi-hole/#one-step-automated-install) and your Pi will soon be blocking thousands of ad sites in addition to acting as your VPN Client Gateway.
