@@ -64,6 +64,6 @@ Special instructions for Pi-hole installations.
 </p>
 </details>
 <br>
-Be sure to read these special instructions as the steps / commands may differ from a normal installation.
+Be sure to read these special instructions as the steps / commands may differ from a standard installation.
 
 
