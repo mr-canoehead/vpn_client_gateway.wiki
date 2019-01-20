@@ -6,6 +6,7 @@ The VPN Client Gateway now uses `nginx` due to its built-in support for WebSocke
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
+
 Install additional modules required for Pi-hole:
 
 `sudo apt-get -y install php7.0-fpm php7.0-zip apache2-utils`
@@ -30,6 +31,7 @@ Install the nginx site configuration file:
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
+
 Install the combined site configuration file:
 
 `sudo cp vpn_client_gateway-master/config/pihole-vpncgw.conf  /etc/nginx/sites-available`
@@ -46,6 +48,7 @@ To enable the website, create a link to the site configuration file:
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
+
 Create a link to the combined site configuration file:
 
 `sudo ln -s /etc/nginx/sites-available/pihole-vpncgw.conf /etc/nginx/sites-enabled/pihole-vpncgw.conf`
@@ -146,15 +149,12 @@ The VPN Client Gateway should now be up and running. To access it, point your we
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
+
 The Pi-hole admin page can be accessed via the server's url, e.g.:
 
 `http://10.1.2.50/admin`
 
 <hr>
-</p>Enable the PHP service:
-
-`sudo systemctl enable php7.0-fpm`
-
 </details>
 <br>
 <i>*Note: the list of vpn servers can be customized, please refer to [Additional Information: Modifying the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)</i>
