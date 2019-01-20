@@ -56,7 +56,7 @@ Now that Pi-hole is installed, you can proceed with installation of the VPN Clie
 
 As you proceed through the installation guide, you'll see special instructions for Pi-hole installations. They'll look like this:
 
-<details><summary>Click for Pi-hole instructions (ignore for normal installations)</summary>
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
 Special instructions for Pi-hole installations.
