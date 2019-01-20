@@ -30,7 +30,7 @@ Install the nginx site configuration file:
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
-Copy the combined site configuration file:
+Install the combined site configuration file:
 
 `sudo cp vpn_client_gateway-master/config/pihole-vpncgw.conf  /etc/nginx/sites-available`
 
