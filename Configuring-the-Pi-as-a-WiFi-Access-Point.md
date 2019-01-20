@@ -117,6 +117,26 @@ Find the line `#DAEMON_CONF=""` and replace it with `DAEMON_CONF="/etc/hostapd/h
 
 <h2>Configure dnsmasq</h2>
 
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
+<p>
+<hr>
+Create a pihole-FTL configuration file:
+
+`sudo nano /etc/dnsmasq.d/wifi_ap.conf`
+
+The contents should be:
+
+```
+interface=wlan0
+no-dhcp-interface=eth0
+dhcp-range=10.2.2.50,10.2.2.100,12h
+```
+
+<hr>
+</p>
+</details>
+<br>
+
 The <b>dnsmasq</b> service will manage address assignment for the wireless access point. Edit the configuration file:
 
 `sudo nano /etc/dnsmasq.conf`
