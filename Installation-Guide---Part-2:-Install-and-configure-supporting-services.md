@@ -1,7 +1,7 @@
 Now that the base OS is installed, we will install and configure the supporting services needed for this project. These services include a DNS forwarder, openvpn, and logrotate.
 
 <h2>Install the DNS forwarder</h2>
-<details><summary>Click for Pi-hole instructions (ignore for normal installations)</summary>
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
 The Pi-hole installation script has already installed <b>pihole-FTL</b>, a modified version of <b>dnsmasq</b>, so skip ahead to:
@@ -44,7 +44,7 @@ Save the file. To pick up the changes, restart the dnsmasq service:
 
 <h2> Install dnsutils</h2>
 
-<details><summary>Click for Pi-hole instructions (ignore for normal installations)</summary>
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
 The Pi-hole installation script has already installed the <b>dnsutils</b> package, so skip ahead to:
