@@ -117,10 +117,7 @@ Find the line `#DAEMON_CONF=""` and replace it with `DAEMON_CONF="/etc/hostapd/h
 
 <h2>Configure dnsmasq</h2>
 
-<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
-<p>
-<hr>
-Create a pihole-FTL configuration file:
+The <b>dnsmasq</b> service will manage address assignment for the wireless access point. Create a dnsmasq configuration file for the wireless network:
 
 `sudo nano /etc/dnsmasq.d/wifi_ap.conf`
 
@@ -132,28 +129,7 @@ no-dhcp-interface=eth0
 dhcp-range=10.2.2.50,10.2.2.100,12h
 ```
 
-<hr>
-</p>
-</details>
-<br>
-
-The <b>dnsmasq</b> service will manage address assignment for the wireless access point. Edit the configuration file:
-
-`sudo nano /etc/dnsmasq.conf`
-
-Add an interface line for wlan0:
-
-`interface=wlan0`
-
-We don't want dnsmasq to give out IP addresses on the ethernet LAN, so turn off dhcp on the ethernet interface by adding the following line:
-
-`no-dhcp-interface=eth0`
-
 * Note that your ethernet interface may not be named 'eth0' if "Predictable Network Interface Names" is enabled on your Pi.
-
-Give dnsmasq a range of IP addresses to assign on the wireless network by adding the following line. Note that the address range must be on the same subnet as you configured in /etc/network/interfaces.d/wlan0:
-
-`dhcp-range=10.2.2.50,10.2.2.100,12h`
 
 That's it, now reboot your Pi:
 
