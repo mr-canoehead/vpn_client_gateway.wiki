@@ -1,7 +1,17 @@
 Now that the base OS is installed, we will install and configure the supporting services needed for this project. These services include a DNS forwarder, openvpn, and logrotate.
 
 <h2>Install the DNS forwarder</h2>
+<details><summary>Click for Pi-hole instructions (ignore for normal installations)</summary>
+<p>
+<hr>
+The Pi-hole installation script has already installed <b>pihole-FTL</b>, a modified version of <b>dnsmasq</b>, so skip ahead to:
 
+[Install openvpn](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-openvpn)
+<hr>
+</p>
+</details>
+
+<br>
 The DNS forwarder will accept DNS requests from clients and forward them to real name servers (e.g. Google's 8.8.8.8). This will prevent DNS leaks when clients are using the Pi as a router/gateway. We'll use <b>dnsmasq</b> as our DNS forwarder for this project:
 
 `sudo apt install -y dnsmasq`
@@ -34,6 +44,16 @@ Save the file. To pick up the changes, restart the dnsmasq service:
 
 <h2> Install dnsutils</h2>
 
+<details><summary>Click for Pi-hole instructions (ignore for normal installations)</summary>
+<p>
+<hr>
+The Pi-hole installation script has already installed the <b>dnsutils</b> package, so skip ahead to:
+
+[Install openvpn](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-openvpn)
+<hr>
+</p>
+</details>
+<br>
 The status monitor script uses the `dig` command to test DNS queries, `dig` is included in the `dnsutils` package:
 
 `sudo apt install -y dnsutils`
