@@ -54,6 +54,16 @@ Now that Pi-hole is installed, you can proceed with installation of the VPN Clie
 
 [Install openvpn](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-openvpn)
 
+As you proceed through the installation guide, you'll see special instructions for Pi-hole installations. They'll look like this:
 
+<details><summary>Click for Pi-hole instructions (ignore for normal installations)</summary>
+<p>
+<hr>
+Special instructions for Pi-hole installations.
+<hr>
+</p>
+</details>
+<br>
+Be sure to read these special instructions as the steps / commands may differ from a normal installation.
 
 
