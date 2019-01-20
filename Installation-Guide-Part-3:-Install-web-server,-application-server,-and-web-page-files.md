@@ -15,6 +15,10 @@ Enable the PHP service:
 
 `sudo systemctl enable php7.0-fpm`
 
+Start the PHP service:
+
+`sudo service php7.0-fpm start`
+
 <hr>
 </p>
 </details>
