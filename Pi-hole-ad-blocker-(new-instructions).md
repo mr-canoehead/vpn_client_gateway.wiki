@@ -1,0 +1,59 @@
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Warning: these instructions are a work in progress
+ and are currently being tested. When they are verified the Pi-hole page in the Wiki will be updated.</i>
+
+<h1>Introduction</h1>
+
+[Pi-hole](http://pi-hole.net/) is a network-wide advertisement and tracking blocker which acts as a DNS 'sinkhole'. The following instructions document an installation procedure for running both Pi-hole and the VPN Client Gateway on the same Raspberry Pi. With this configuration the admin web pages for both systems are served by a single instance of the NGINX web server.
+
+<h2>Initial setup</h2>
+The initial setup instructions are the same as for a regular VPN Client Gateway installation. Follow the steps listed in:<br>
+
+[Part 1: Install the operating system](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system)
+ + [Prepare the SD card](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#prepare-the-sd-card)
+ + [Perform initial setup](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#perform-initial-setup)
+ + [Configure network](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#configure-network)
+ + [Update Raspbian](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-1:-Install-the-operating-system#update-raspbian)
+
+<h2>Install Pi-hole</h2>
+Now that the Pi is up and running with a basic configuration, download the Pi-hole installation script:
+
+`wget -O basic-install.sh https://install.pi-hole.net`
+
+Run the script, paying close attention to the installation options called out below:
+
+`sudo bash basic-install.sh`
+- Do you wish to install the web admin interface?
+
+    Choose 'On (Recommended)'
+
+    This will install the files for the Pi-hole admin web page
+
+- Do you wish to install the web server (lighttpd)?
+
+    Choose 'Off'
+
+    This will prevent the script from installing the <b>lighttpd</b> web server which would otherwise conflict with the <b>NGINX</b> web server that we'll install later.
+
+<h2>Fix /var/lib/misc permission issue</h2>
+
+The Pi-hole script installs a service named <b>pihole-FTL</b> which is a slightly modified version of <b>dnsmasq</b>. This service has a configuration issue which prevents it from creating a leases file when it is configured as a <b>DHCP</b> service. This will cause problems down the road if you intend to configure your Pi as a Wifi access point.
+
+A simple workaround for this issue is to grant the <b>pihole</b> user read-write access to `/var/lib/misc`. To do this, we'll use Access Control Lists.
+
+Install the Access Control Lists package:
+
+`sudo apt install -y acl`
+
+Grant read-write permissions to the directory:
+
+`sudo setfacl -m 'u:pihole:rwx' /var/lib/misc`
+
+<h2>Install the VPN Client Gateway</h2>
+
+Now that Pi-hole is installed, you can proceed with installation of the VPN Client Gateway. Since the Pi-hole install script has already installed <b>pihole-FTL</b> (a <b>dnsmasq</b> replacement) and the <b>dnsutils</b> package, skip ahead to:
+
+[Install openvpn](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-openvpn)
+
+
+
+
