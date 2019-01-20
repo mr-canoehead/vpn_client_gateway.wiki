@@ -3,6 +3,22 @@ The VPN Client Gateway now uses `nginx` due to its built-in support for WebSocke
 
 `sudo apt install -y nginx`
 
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
+<p>
+<hr>
+Install additional modules required for Pi-hole:
+
+`sudo apt-get -y install php7.0-fpm php7.0-zip apache2-utils`
+
+Enable the PHP service:
+
+`sudo systemctl enable php7.0-fpm`
+
+<hr>
+</p>
+</details>
+<br>
+
 Install the project's web page files:
 
 `sudo cp -R vpn_client_gateway-master/www/* /var/www/html`
@@ -11,9 +27,33 @@ Install the nginx site configuration file:
 
 `sudo cp vpn_client_gateway-master/config/vpncgw.conf  /etc/nginx/sites-available`
 
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
+<p>
+<hr>
+Copy the combined site configuration file:
+
+`sudo cp vpn_client_gateway-master/config/pihole-vpncgw.conf  /etc/nginx/sites-available`
+
+<hr>
+</p>
+</details>
+<br>
+
 To enable the website, create a link to the site configuration file:
 
 `sudo ln -s /etc/nginx/sites-available/vpncgw.conf /etc/nginx/sites-enabled/vpncgw.conf`
+
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
+<p>
+<hr>
+Create a link to the combined site configuration file:
+
+`sudo ln -s /etc/nginx/sites-available/pihole-vpncgw.conf /etc/nginx/sites-enabled/pihole-vpncgw.conf`
+
+<hr>
+</p>
+</details>
+<br>
 
 Remove the existing link to the default site (it conflicts with the VPN Client Gateway site):
 
@@ -103,6 +143,20 @@ The VPN Client Gateway should now be up and running. To access it, point your we
 
 `http://10.1.2.50`
 
+<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
+<p>
+<hr>
+The Pi-hole admin page can be accessed via the server's url, e.g.:
+
+`http://10.1.2.50/admin`
+
+<hr>
+</p>Enable the PHP service:
+
+`sudo systemctl enable php7.0-fpm`
+
+</details>
+<br>
 <i>*Note: the list of vpn servers can be customized, please refer to [Additional Information: Modifying the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)</i>
 
 <hr>
