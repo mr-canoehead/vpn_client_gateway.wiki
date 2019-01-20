@@ -198,7 +198,7 @@ To enable the change, run the following command:
 ## Configure sudo permissions
 The application needs permission to perform various tasks such as managing the openvpn service. These permissions are granted by creating a sudoers file:
 
-`sudo nano /etc/sudoers.d/sudoers`
+`sudo nano /etc/sudoers.d/vpncgw`
 
 The contents should be:
 
