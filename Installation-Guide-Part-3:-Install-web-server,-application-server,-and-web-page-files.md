@@ -19,48 +19,17 @@ Start the PHP service:
 
 `sudo service php7.0-fpm start`
 
-<hr>
-</p>
-</details>
-<br>
-
 Install the project's web page files:
 
 `sudo cp -R vpn_client_gateway-master/www/* /var/www/html`
-
-Install the nginx site configuration file:
-
-`sudo cp vpn_client_gateway-master/config/vpncgw.conf  /etc/nginx/sites-available`
-
-<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
-<p>
-<hr>
 
 Install the combined site configuration file:
 
 `sudo cp vpn_client_gateway-master/config/pihole-vpncgw.conf  /etc/nginx/sites-available`
 
-<hr>
-</p>
-</details>
-<br>
-
-To enable the website, create a link to the site configuration file:
-
-`sudo ln -s /etc/nginx/sites-available/vpncgw.conf /etc/nginx/sites-enabled/vpncgw.conf`
-
-<details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
-<p>
-<hr>
-
-Create a link to the combined site configuration file:
+Enable the site by creating a link to the configuration file:
 
 `sudo ln -s /etc/nginx/sites-available/pihole-vpncgw.conf /etc/nginx/sites-enabled/pihole-vpncgw.conf`
-
-<hr>
-</p>
-</details>
-<br>
 
 Remove the existing link to the default site (it conflicts with the VPN Client Gateway site):
 
@@ -76,6 +45,41 @@ Now test the web server by accessing the following URL in a browser:
 
 Make sure to use the correct IP address for your Raspberry Pi. Your browser should display the <b>'Welcome to nginx!'</b> message.
 
+Now skip ahead to:
+
+[Install the application server](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide-Part-3:-Install-web-server,-application-server,-and-web-page-files#install-the-application-server)
+
+
+<hr>
+</p>
+</details>
+<br>
+
+Install the project's web page files:
+
+`sudo cp -R vpn_client_gateway-master/www/* /var/www/html`
+
+Install the nginx site configuration file:
+
+`sudo cp vpn_client_gateway-master/config/vpncgw.conf  /etc/nginx/sites-available`
+
+To enable the website, create a link to the site configuration file:
+
+`sudo ln -s /etc/nginx/sites-available/vpncgw.conf /etc/nginx/sites-enabled/vpncgw.conf`
+
+Remove the existing link to the default site (it conflicts with the VPN Client Gateway site):
+
+`sudo rm /etc/nginx/sites-enabled/default`
+
+Restart the nginx service:
+
+`sudo service nginx restart`
+
+Now test the web server by accessing the following URL in a browser:
+
+`http://10.1.2.50/index.nginx-debian.html`
+
+Make sure to use the correct IP address for your Raspberry Pi. Your browser should display the <b>'Welcome to nginx!'</b> message.
 
 ## Install the application server
 The VPN Client Gateway application is a Python Flask app that is served by Gunicorn 'Green Unicorn' (a WSGI HTTP server).
