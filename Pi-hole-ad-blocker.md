@@ -63,4 +63,12 @@ Special instructions for Pi-hole installations.
 <br>
 Be sure to read these special instructions as the steps / commands may differ from a standard installation.
 
+<p>
+<br>
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: after you have completed the installation, access the Pi-hole admin page and whitelist the following site:</i>
+
+www.geoplugin.net
+
+ <i>Whitelisting this site will allow the VPN Client Gateway to provide geolocation information via the management web page. If you do not whitelist that site, all geolocation requests will fail.</i>
+</p>
 
