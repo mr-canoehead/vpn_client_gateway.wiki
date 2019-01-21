@@ -45,6 +45,14 @@ Grant read-write permissions to the directory:
 
 `sudo setfacl -m 'u:pihole:rwx' /var/lib/misc`
 
+<h2>Add www.geoplugin.net to the Pi-hole whitelist</h2>
+
+The VPN Client Gateway uses the site www.geoplugin.net to provide geolocation information via the management web page. This site is blocked by default when Pi-hole is installed. To unblock the site, add it to the Pi-hole whitelist file:
+
+`echo 'www.geoplugin.net' | sudo tee -a /etc/pihole/whitelist.txt > /dev/null`
+
+<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you do not unblock www.geoplugin.net the VPN Client Gateway will still function, but the 'Get IP address geolocation' tool on the management web page will not work.</i>
+
 <h2>Install the VPN Client Gateway</h2>
 
 Now that Pi-hole is installed, you can proceed with installation of the VPN Client Gateway. Since the Pi-hole install script has already installed <b>pihole-FTL</b> (a <b>dnsmasq</b> replacement) and the <b>dnsutils</b> package, skip ahead to:
@@ -62,13 +70,4 @@ Special instructions for Pi-hole installations.
 </details>
 <br>
 Be sure to read these special instructions as the steps / commands may differ from a standard installation.
-
-<p>
-<br>
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: after you have completed the installation, access the Pi-hole admin page and whitelist the following site:</i>
-
-www.geoplugin.net
-
- <i>Whitelisting this site will allow the VPN Client Gateway to provide geolocation information via the management web page. If you do not whitelist that site, all geolocation requests will fail.</i>
-</p>
 
