@@ -92,6 +92,14 @@ Install the system monitoring package:
 
 `sudo pip install psutil`
 
+Install the pathlib package:
+
+`sudo pip install pathlib`
+
+Install the speedtest package:
+
+`sudo pip install speedtest`
+
 Install the `lxml` XML toolkit:
 
 prerequisites:
