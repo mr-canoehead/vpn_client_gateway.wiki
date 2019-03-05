@@ -53,6 +53,11 @@ The VPN Client Gateway uses the site www.geoplugin.net to provide geolocation in
 
 <img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you do not unblock www.geoplugin.net the VPN Client Gateway will still function, but the 'Get IP address geolocation' tool on the management web page will not work.</i>
 
+<b>Update:</b>
+<br>
+<i>I have found that Pi-hole seems to 'forget' that www.geoplugin.net is whitelisted after a while, and starts blocking the site again causing the 'Get IP address geolocation' tool to fail. A temporary workaround for this is to remove www.geoplugin.net from the whitelist, then go to the Pi-hole query log and re-add it using the 'Whitelist' button.
+</i>
+
 <h2>Install the VPN Client Gateway</h2>
 
 Now that Pi-hole is installed, you can proceed with installation of the VPN Client Gateway. Since the Pi-hole install script has already installed <b>pihole-FTL</b> (a <b>dnsmasq</b> replacement) and the <b>dnsutils</b> package, skip ahead to:
