@@ -98,7 +98,7 @@ Install the pathlib package:
 
 Install the speedtest package:
 
-`sudo pip install speedtest`
+`sudo pip install speedtest-cli`
 
 Install the `lxml` XML toolkit:
 
