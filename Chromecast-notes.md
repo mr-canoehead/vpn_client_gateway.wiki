@@ -1,7 +1,7 @@
 <h1>Using a Chromecast with the VPN Client Gateway</h1>
-<p align="center"><img src="https://cloud.githubusercontent.com/assets/10369989/6856867/009b45f4-d3c0-11e4-80d3-81082e918d8c.jpg"  width="300"></p>
+<p align="center"><img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/chromecast.JPG"  width="300"></p>
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: some content providers, including Netflix, are now blocking access via VPN.</i>
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: some content providers, including Netflix, are now blocking access via VPN.</i>
 
 The Chromecast is an inexpensive media streamer that allows you to watch Netflix, Youtube, and other content on your HDTV. Unlike other streamers it does not have a user interface; instead, you use another device (smartphone, tablet, etc.) to "cast" content to the Chromecast for display on the TV. It is simple to use in a typical setup, but for our purposes there are a few issues that make using the Chromecast a bit more complicated:
 
