@@ -110,7 +110,7 @@ toolkit:
 
 `sudo pip install lxml`
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: this command may take up to 15 minutes to finish, please be patient!</i>
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: this command may take up to 15 minutes to finish, please be patient!</i>
 
 Install the Gunicorn 'Green Unicorn' WSGI HTTP server:
 
