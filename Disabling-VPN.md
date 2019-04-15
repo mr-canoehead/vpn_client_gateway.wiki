@@ -30,10 +30,10 @@ Then I'll include this server in the basicvpnservers list:
 
 Now my VPN Gateway management page looks like this:
 
-![](https://cloud.githubusercontent.com/assets/10369989/6771630/b8a3c6da-d0a0-11e4-999e-83ba2b61bbf1.png)
+![](https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/basic_view_2.png)
 
 When I click on the Canadian flag, the VPN Client Gateway stops the VPN service and forwards traffic via my normal ISP internet connection:
 
-![](https://cloud.githubusercontent.com/assets/10369989/6771634/c6024388-d0a0-11e4-89cc-b4f666e78deb.png)
+![](https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/basic_view_3.png)
 
 When a different VPN server is selected, the VPN service will be restarted and traffic will be forwarded through it.
