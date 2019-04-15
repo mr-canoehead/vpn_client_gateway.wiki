@@ -7,7 +7,7 @@ I have included scripts for setting up these two scenarios in the project files,
 
 Before configuring port forwarding, you must re-run the `fw-config` script and <b>allow local network access from the VPN Client Gateway</b>. If you don't allow local network access, port forwarding traffic will be blocked.
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: Before setting up port forwarding you must be aware of the security risk involved. Opening a port to a computer on your home network may give potential attackers access to that computer, and indeed to all computers on your network. The safest approach when using port forwarding is to implement it in a DMZ network that is isolated from your main network. If a computer in the DMZ is compromised, computers on your main network will remain secure.</i>
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: Before setting up port forwarding you must be aware of the security risk involved. Opening a port to a computer on your home network may give potential attackers access to that computer, and indeed to all computers on your network. The safest approach when using port forwarding is to implement it in a DMZ network that is isolated from your main network. If a computer in the DMZ is compromised, computers on your main network will remain secure.</i>
 
 ## Port forwarding with Private Internet Access
 PIA supports port forwarding on a subset of their servers. Currently those servers are:
