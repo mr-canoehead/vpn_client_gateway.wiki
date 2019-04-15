@@ -51,7 +51,7 @@ The VPN Client Gateway uses the site www.geoplugin.net to provide geolocation in
 
 `echo 'www.geoplugin.net' | sudo tee -a /etc/pihole/whitelist.txt > /dev/null`
 
-<img src="https://cloud.githubusercontent.com/assets/10369989/6789777/2b9926d4-d160-11e4-839f-c8ad7c389475.png" alt="warning" width="30"> <i>Note: if you do not unblock www.geoplugin.net the VPN Client Gateway will still function, but the 'Get IP address geolocation' tool on the management web page will not work.</i>
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: if you do not unblock www.geoplugin.net the VPN Client Gateway will still function, but the 'Get IP address geolocation' tool on the management web page will not work.</i>
 
 <b>Update:</b>
 <br>
