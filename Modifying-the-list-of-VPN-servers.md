@@ -17,4 +17,4 @@ As an example, if we change \<basicvpnservers\> to this:
 ```
 the management web page now looks like this:
 
-![](https://cloud.githubusercontent.com/assets/10369989/6771635/d36e2a14-d0a0-11e4-9933-c47b9e2fe972.png)
+![](https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/basic_view_4.png)
