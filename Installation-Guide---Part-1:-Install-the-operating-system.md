@@ -1,9 +1,19 @@
 <h2>Prepare the SD card</h2>
-The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). Download the Raspbian Stretch Lite (2019-04-08) image; links are provided at the following website:
 
-[http://www.raspberrypi.org/downloads](http://www.raspberrypi.org/downloads)
+
+
+The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). 
+
+<b>The VPN Client Gateway project is not yet compatible with the latest Raspbian Buster release, you can download the previous release (Raspbian Stretch) via the following link:
+
+http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/
+</b>
+
 
 <img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: each new release of Raspbian introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspbian Stretch Lite (2019-04-08) release.</i>
+
+
+
 
 Now we’ll write the disk image to the SD card. There are several tools that can be used to do this, e.g. flashnull and Win32DiskImager for Windows. This guide covers using the Linux <b>dd</b> utility. Care must be taken when using <b>dd</b> as it will overwrite any data on the target disk. You could potentially wipe out the data on your PC's hard drive. For additional guides on preparing SD cards for the Pi, visit the following web page:
 
