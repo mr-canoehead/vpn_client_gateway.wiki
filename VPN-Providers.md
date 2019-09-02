@@ -6,12 +6,12 @@ The following OpenVPN service providers have been tested with the VPN Client Gat
 
 Configuration files for the [Mullvad VPN](https://www.mullvad.net/) service are included with the project, they can be found in the following folder:
 
-`www/vpnmgmt/vpn_providers/mullvad`
+`application/vpn_providers/mullvad`
 
 To use these files, copy them to the appropriate folders:
 
 ```
-cp vpnservers.xml /var/www/html/vpnmgmt/vpnservers.xml
+cp vpnservers.xml /opt/vpncgw/vpnservers.xml
 cp server.conf /etc/openvpn/server.conf
 ```
 
@@ -102,12 +102,12 @@ You will need to obtain the ca.crt certificate and Wdc.key keyfile from PureVPN,
 
 Patrick Gr&uuml;tter has prepared configuration files that work with the [Newshosting](https://www.newshosting.com/) VPN service. These are included with the project files in the following folder:
 
-`www/vpnmgmt/vpn_providers/newshosting`
+`application/vpn_providers/newshosting`
 
 To use these files, copy them to the appropriate folders:
 
 ```
-cp vpnservers.xml /var/www/vpnmgmt/vpnservers.xml
+cp vpnservers.xml /opt/vpncgw/vpnservers.xml
 cp server.conf /etc/openvpn/server.conf
 ```
 
