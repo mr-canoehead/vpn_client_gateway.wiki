@@ -19,7 +19,7 @@ It could be modified to work with other providers supporting openvpn service, bu
 
 ## Requirements
 
-+ Raspberry Pi model B, B+, 2B, 3B, or 3B+ <b>(this project is not yet compatible with the Raspberry Pi 4B due to [issue #49](https://github.com/mr-canoehead/vpn_client_gateway/issues/49))</b>
++ Raspberry Pi model B, B+, 2B, 3B, 3B+, or 4B
 + VPN account (Private Internet Access, Mullvad, PureVPN, Newshosting VPN, or NordVPN)
 + 8GB (suggested minimum) SD card
 + Raspbian operating system image
