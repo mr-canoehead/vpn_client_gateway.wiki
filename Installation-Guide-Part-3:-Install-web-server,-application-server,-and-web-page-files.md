@@ -9,15 +9,15 @@ The VPN Client Gateway now uses `nginx` due to its built-in support for WebSocke
 
 Install additional modules required for Pi-hole:
 
-`sudo apt-get -y install php7.0-fpm php7.0-zip apache2-utils`
+`sudo apt-get -y install php7.3-fpm php7.3-zip apache2-utils`
 
 Enable the PHP service:
 
-`sudo systemctl enable php7.0-fpm`
+`sudo systemctl enable php7.3-fpm`
 
 Start the PHP service:
 
-`sudo service php7.0-fpm start`
+`sudo service php7.3-fpm start`
 
 Install the project's web page files:
 
