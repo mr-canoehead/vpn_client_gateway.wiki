@@ -4,7 +4,11 @@ Now that the base OS is installed, we will install and configure the supporting 
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
-The Pi-hole installation script has already installed <b>pihole-FTL</b>, a modified version of <b>dnsmasq</b>, so skip ahead to:
+If you are setting up a combined Pi-hole + VPN Client Gateway system, please refer to the following page before continuing with the installation guide:
+
+[Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker)
+
+After running the Pi-hole installation script the DNS service <b>pihole-FTL</b> is already installed, so skip ahead to:
 
 [Install openvpn](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-openvpn)
 <hr>
