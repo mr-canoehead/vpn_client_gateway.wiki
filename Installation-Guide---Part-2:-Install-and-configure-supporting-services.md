@@ -80,14 +80,14 @@ Extract the files in the pi user's home folder:
 
 `unzip openvpn.zip -d /home/pi/openvpn`
 
-Copy the files Certificate Revocation List and Certificate Authority certificate files to /etc/openvpn:
+Copy the files Certificate Revocation List and Certificate Authority certificate files to /etc/openvpn/client:
 
-`sudo cp openvpn/crl.rsa.2048.pem openvpn/ca.rsa.2048.crt /etc/openvpn`
+`sudo cp openvpn/crl.rsa.2048.pem openvpn/ca.rsa.2048.crt /etc/openvpn/client`
 
-Create the file /etc/openvpn/auth.txt. This file will contain your Private Internet Access login
+Create the file /etc/openvpn/client/auth.txt. This file will contain your Private Internet Access login
 credentials:
 
-`sudo nano /etc/openvpn/auth.txt`
+`sudo nano /etc/openvpn/client/auth.txt`
 
 Sample contents:
 ```
@@ -98,11 +98,11 @@ The first line is your user name, the second line is your password. Make sure th
 
 Make the file read/writeable only by root:
 
-`sudo chmod 600 /etc/openvpn/auth.txt`
+`sudo chmod 600 /etc/openvpn/client/auth.txt`
 
-Create the file /etc/openvpn/server.conf:
+Create the file /etc/openvpn/client/vpncgw.conf:
 
-`sudo nano /etc/openvpn/server.conf`
+`sudo nano /etc/openvpn/client/vpncgw.conf`
 
 The file contents should be as follows:
 ```
@@ -132,11 +132,15 @@ management 0.0.0.0 7505
 
 Change ownership of the openvpn configuration file:
 
-`sudo chown www-data:www-data /etc/openvpn/server.conf`
+`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
 
-Now reboot to start the openvpn service:
+Enable the openvpn service so that it will start using our configuration file:
 
-`sudo reboot`
+`sudo systemctl enable openvpn-client@vpncgw`
+
+Start the openvpn service:
+
+`sudo service openvpn-client@vpncgw start`
 
 If you want to follow the connection process in the logs, open another ssh session and execute the
 following command:
@@ -147,17 +151,17 @@ Any openvpn connection errors will be shown.
 
 If you have issues connecting, try running openvpn manually by doing the following:
 
-change directory to /etc/openvpn:
+change directory to /etc/openvpn/client:
 
-`cd /etc/openvpn`
+`cd /etc/openvpn/client`
 
 stop the openvpn service
 
-`sudo service openvpn stop`
+`sudo service openvpn-client@vpncgw stop`
 
 run openvpn manually:
 
-`sudo openvpn --config server.conf`
+`sudo openvpn --config vpncgw.conf`
 
 openvpn will output a log of its connection sequence, any errors should be displayed.
 
