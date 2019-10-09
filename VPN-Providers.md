@@ -1,4 +1,4 @@
-The standard setup assumes that you are using [Private Internet Access](https://www.privateinternetaccess.com/) as your VPN provider. It is possible to modify the system to support other OpenVPN providers by creating the appropriate vpnservers.xml and server.conf files.
+The standard setup assumes that you are using [Private Internet Access](https://www.privateinternetaccess.com/) as your VPN provider. It is possible to modify the system to support other OpenVPN providers by creating the appropriate vpnservers.xml and vpncgw.conf files.
 
 The following OpenVPN service providers have been tested with the VPN Client Gateway, and their respective configuration files are included with the project:
 
@@ -12,20 +12,20 @@ To use these files, copy them to the appropriate folders:
 
 ```
 cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp server.conf /etc/openvpn/server.conf
+cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
 ```
 
-Remember to change the ownership of server.conf so that the scripts can modify the VPN server name you're connecting to:
+Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
 
-`sudo chown www-data:www-data /etc/openvpn/server.conf`
+`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
 
 Update `/etc/dhcpcd.conf` with Mullvad's public non-logging DNS server. The `domain_name_servers` line should look like this:
 
 `static domain_name_servers=193.138.219.228`
 
-Create the file `/etc/openvpn/auth.txt`. This file will contain your Mullvad login credentials:
+Create the file `/etc/openvpn/client/auth.txt`. This file will contain your Mullvad login credentials:
 
-`sudo nano /etc/openvpn/auth.txt`
+`sudo nano /etc/openvpn/client/auth.txt`
 
 Sample contents:
 ```
@@ -34,34 +34,34 @@ abcdefg
 ```
 The first line is your Mullvad account number, the second line is your password.
 
-You will need to obtain the `mullvad_ca.crt` certificate and `mullvad_crl.pem` certificate revocation list from Mullvad, these files should be copied to `/etc/openvpn/`. These files are included with the Linux configuration files provided by Mullvad:
+You will need to obtain the `mullvad_ca.crt` certificate and `mullvad_crl.pem` certificate revocation list from Mullvad, these files should be copied to `/etc/openvpn/client`. These files are included with the Linux configuration files provided by Mullvad:
 
 go to https://mullvad.net/en/download/config/, enter your Mullvad account number, and choose the following options:
 - Platform: Linux
 - Region: All
 - Port: Default (UDP)
 
-click 'Download', extract the downloaded file and copy `mullvad_ca.crt` and `mullvad_crl.pem` to `/etc/openvpn` on the VPN Client Gateway.
+click 'Download', extract the downloaded file and copy `mullvad_ca.crt` and `mullvad_crl.pem` to `/etc/openvpn/client` on the VPN Client Gateway.
 
 Restart the openvpn service:
 
-`sudo service openvpn restart`
+`sudo service openvpn-client@vpncgw restart`
 
-openvpn should connect to Mullvad's VPN server using the credentials you configured in `/etc/openvpn/auth.txt`
+openvpn should connect to Mullvad's VPN server using the credentials you configured in `/etc/openvpn/client/auth.txt`
 
 If you have issues connecting, try running openvpn manually by doing the following:
 
-1) change directory to /etc/openvpn:
+1) change directory to /etc/openvpn/client:
 
-`cd /etc/openvpn`
+`cd /etc/openvpn/client`
 
 2) stop the openvpn service
 
-`sudo service openvpn stop`
+`sudo service openvpn-client@vpncgw stop`
 
 3) run openvpn:
 
-`sudo openvpn --config server.conf`
+`sudo openvpn --config vpncgw.conf`
 
 openvpn will output a log of its connection sequence, any errors should be displayed.
 
@@ -75,17 +75,17 @@ To use these files, copy them to the appropriate folders:
 
 ```
 cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp server.conf /etc/openvpn/server.conf
+cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
 ```
 
-Remember to change the ownership of server.conf so that the scripts can modify the VPN server name you're connecting to:
+Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
 
-`sudo chown www-data:www-data /etc/openvpn/server.conf`
+`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
 
-Create the file /etc/openvpn/auth.txt. This file will contain your PureVPN login
+Create the file /etc/openvpn/client/auth.txt. This file will contain your PureVPN login
 credentials:
 
-`sudo nano /etc/openvpn/auth.txt`
+`sudo nano /etc/openvpn/client/auth.txt`
 
 Sample contents:
 ```
@@ -94,7 +94,7 @@ svpa214S
 ```
 The first line is your user name, the second line is your password.
 
-You will need to obtain the ca.crt certificate and Wdc.key keyfile from PureVPN, these files should be copied to /etc/openvpn/. These files are included with the Linux configuration files provided by PureVPN:
+You will need to obtain the ca.crt certificate and Wdc.key keyfile from PureVPN, these files should be copied to /etc/openvpn/client. These files are included with the Linux configuration files provided by PureVPN:
 
 `wget https://s3-us-west-1.amazonaws.com/heartbleed/linux/linux-files.zip`
 
@@ -108,17 +108,17 @@ To use these files, copy them to the appropriate folders:
 
 ```
 cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp server.conf /etc/openvpn/server.conf
+cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
 ```
 
-Remember to change the ownership of server.conf so that the scripts can modify the VPN server name you're connecting to:
+Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
 
-`sudo chown www-data:www-data /etc/openvpn/server.conf`
+`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
 
-Create the file /etc/openvpn/auth.txt. This file will contain your Newshosting login
+Create the file /etc/openvpn/client/auth.txt. This file will contain your Newshosting login
 credentials:
 
-`sudo nano /etc/openvpn/auth.txt`
+`sudo nano /etc/openvpn/client/auth.txt`
 
 Sample contents:
 ```
@@ -127,7 +127,7 @@ svpa214S
 ```
 The first line is your user name, the second line is your password.
 
-You will need to obtain the vpn.crt certificate from Newshosting, this file should be copied to /etc/openvpn/vpn.crt
+You will need to obtain the vpn.crt certificate from Newshosting, this file should be copied to /etc/openvpn/client/vpn.crt
 
 <h2>NordVPN</h2>
 
@@ -139,17 +139,17 @@ To use these files, copy them to the appropriate folders:
 
 ```
 cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp server.conf /etc/openvpn/server.conf
+cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
 ```
 
-Remember to change the ownership of server.conf so that the scripts can modify the VPN server name you're connecting to:
+Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
 
-`sudo chown www-data:www-data /etc/openvpn/server.conf`
+`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
 
-Create the file /etc/openvpn/auth.txt. This file will contain your NordVPN login
+Create the file /etc/openvpn/client/auth.txt. This file will contain your NordVPN login
 credentials:
 
-`sudo nano /etc/openvpn/auth.txt`
+`sudo nano /etc/openvpn/client/auth.txt`
 
 Sample contents:
 ```
@@ -165,7 +165,7 @@ server=162.242.211.137
 server=78.46.223.24
 ```
 
-You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/; they should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip).
+You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/client; they should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip).
 
 I've added a new bash script (in my fork, not yet merged) to update the NordVPN servers as they appear to be changing constantly.  In order to update the servers run /var/www/vpnmgmt/vpn_providers/nordvpn/vpn_update.sh as sudo.
 
