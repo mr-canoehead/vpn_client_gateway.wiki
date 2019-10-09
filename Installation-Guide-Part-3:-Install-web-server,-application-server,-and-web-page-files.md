@@ -162,6 +162,9 @@ The VPN Client Gateway should now be up and running. To access it, point your we
 
 `http://10.1.2.50`
 
+<i>*Note: if the management web page displays the message "requesting data...", take a look at /var/log/syslog. The most common cause of this issue is a missing Python module which will cause the application to fail on startup. After installing the missing Python module(s), try restarting the vpncgw service.
+</i>
+
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
 <hr>
