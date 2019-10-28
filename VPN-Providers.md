@@ -131,16 +131,20 @@ You will need to obtain the vpn.crt certificate from Newshosting, this file shou
 
 <h2>NordVPN</h2>
 
-Robert McLellan has prepared configuration files that work with the [NordVPN](https://www.nordvpn.com/) VPN service. These are included with the project files in the following folder:
+Robert McLellan originally prepared configuration files that work with the [NordVPN](https://www.nordvpn.com/) VPN service. These were included with the project files in the following folder:
 
 `application/vpn_providers/nordvpn`
 
-To use these files, copy them to the appropriate folders:
+A script is now provided `nordvpn.sh` in the same folder that when run as root (i.e sudo) will:
+* download the certificates and configuration files for all nordvpn servers.
+* create the `vpnservers.xml` file.
+* create the directories `/opt/vpncgw` and `/etc/openvpn/client/nordvpn` if they don't exist.
+* copy the newly created `vpnservers.xml` and the `vpncgw.conf` file to `/opt/vpncgw/vpnservers.xml` and `/etc/openvpn/client/vpncgw.conf` respectively.
+* copy the nordvpn certificate files to `/etc/openvpn/client/nordvpn`.
 
-```
-cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
-```
+The script is a bash script that will generate and run python code.  The python code uses version 2 syntax which, as of now (2019.10), is still the default for Raspbian.  Dependencies for this are the python modules: `lxml` and `pycountry`.  You will / have installed `lxml` as part of the vpncgw installation procedures: [_install the application server_](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide-Part-3:-Install-web-server,-application-server,-and-web-page-files#install-the-application-server) 
+
+The basic servers chosen in the script should be a personnel choice, the examples in the script should provide enough for you to edit as you see fit. 
 
 Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
 
@@ -161,13 +165,11 @@ The first line is your user name, the second line is your password.
 I'd recommend adding the NordVPN DNS servers to your /etc/dnsmasq.conf file in order to ensure you're DNS queries appear local
 
 ```
-server=162.242.211.137
-server=78.46.223.24
+server=103.86.96.100
+server=103.86.99.100
 ```
 
-You will need to obtain the various certificates from NordVPN, these files should be copied to /etc/openvpn/client; they should be accessible [here](https://nordvpn.com/api/static/ca_and_tls_auth_certificates.zip).
-
-I've added a new bash script (in my fork, not yet merged) to update the NordVPN servers as they appear to be changing constantly.  In order to update the servers run /var/www/vpnmgmt/vpn_providers/nordvpn/vpn_update.sh as sudo.
+The DNS server ip's and the address's for the configuration files and certificates in the `nordvpn.sh` script should not be considered static - they have changed in recent years.  Please check they are current (i.e. google)
 
 <h2>Other VPN providers</h2>
 If you modify this project to work with other OpenVPN providers, please let me know so that we can incorporate the configuration files into the project and update the wiki.
