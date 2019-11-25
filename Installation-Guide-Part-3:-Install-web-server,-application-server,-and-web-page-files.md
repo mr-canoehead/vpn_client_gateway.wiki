@@ -102,15 +102,7 @@ Install the speedtest package:
 
 Install the `lxml` XML toolkit:
 
-prerequisites:
-
-`sudo apt install -y libxml2-dev libxslt-dev python-dev`
-
-toolkit:
-
-`sudo pip install lxml`
-
-<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: this command may take up to 15 minutes to finish, please be patient!</i>
+`sudo apt install -y libxml2-dev libxslt-dev python-dev python-lxml`
 
 Install the Gunicorn 'Green Unicorn' WSGI HTTP server:
 
