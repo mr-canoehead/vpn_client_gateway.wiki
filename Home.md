@@ -22,7 +22,7 @@ It could be modified to work with other providers supporting openvpn service, bu
 + Raspberry Pi model B, B+, 2B, 3B, 3B+, or 4B
 + VPN account (Private Internet Access, Mullvad, PureVPN, Newshosting VPN, or NordVPN)
 + 8GB (suggested minimum) SD card
-+ Raspbian operating system image
++ Raspberry Pi OS Lite operating system image
 + USB keyboard
 
 <hr>
