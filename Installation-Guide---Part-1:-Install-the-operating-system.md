@@ -2,36 +2,11 @@
 
 
 
-The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspbian (a Debian build optimized for the Pi hardware). 
+The Raspberry Pi expects a boot loader and operating system on the SD card. In order to use the Pi, you must first install the operating system. For this implementation we’ll use Raspberry Pi OS Lite (a Debian build optimized for the Pi hardware). 
 
-<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: each new release of Raspbian introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspbian Buster Lite (2019-09-26) release.</i>
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: each new release of Raspberry Pi OS introduces changes which may cause problems with the VPN Client Gateway installation procedure and could possibly break one or more scripts. This install guide has been updated and tested to work with the recent Raspberry Pi OS Lite (2020-08-20) release.</i>
 
-Now we’ll write the disk image to the SD card. There are several tools that can be used to do this, e.g. flashnull and Win32DiskImager for Windows. This guide covers using the Linux <b>dd</b> utility. Care must be taken when using <b>dd</b> as it will overwrite any data on the target disk. You could potentially wipe out the data on your PC's hard drive. For additional guides on preparing SD cards for the Pi, visit the following web page:
-
-[http://www.raspberrypi.org/documentation/installation/installing-images/](http://www.raspberrypi.org/documentation/installation/installing-images/)
-
-<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: the following operations will overwrite any data stored on the SD card.</i>
-
-First, find the disk name of the SD card on your PC:
-
-1. run the <b>fdisk</b> command. Observe the disk names displayed, e.g. /dev/sda, /dev/sdb, /dev/sdc etc.: <br>
-<code>sudo fdisk -l</code>
-
-2. insert the SD card in your PC flash reader/writer, and run the <b>fdisk</b> command again. The SD
-card will now appear with a disk name, e.g. /dev/sdd
-
-3. Unmount the SD card if needed (it may have been auto-mounted). Example:<br>
-<code>umount /dev/sdd1 /dev/sdd2</code>
-
-Now write the Raspbian image to the SD card:
-
-<code>sudo dd bs=4M if=2019-09-26-raspbian-buster-lite.img of=/dev/sdd status=progress</code>
-
-If the write fails, try using a 1M block size. This will take significantly longer:
-
-<code>sudo dd bs=1M if=2019-09-26-raspbian-buster-lite.img of=/dev/sdd status=progress</code>
-
-This operation will take several minutes to complete.
+After downloading the OS image, write it to the SD card. I recommend using the [Raspberry Pi Imager](https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/) utility for this task.
 
 <h2>Perform initial setup</h2>
 
