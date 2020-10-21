@@ -1,3 +1,5 @@
+### <img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> Private Internet Access is migrating to their new Next Generation Network servers. The legacy servers will be decommissioned on Oct 31 2020. To continue using your existing VPN Client Gateway system with PIA you'll need to patch your system by following the instructions on the page [PIA Next Generation Network](https://github.com/mr-canoehead/vpn_client_gateway/wiki/PIA-Next-Generation-Network).
+
 # Introduction
 
 Most VPN service providers offer several servers to connect to around the world. When I first started using a VPN I configured OpenVPN on my main home network router. To change which VPN server I was connecting to I'd edit the OpenVPN server setting on the router admin page and restart the service.
