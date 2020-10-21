@@ -20,6 +20,7 @@
 [Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
 
 **Additional Information:**
+ + [PIA Next Generation Network](https://github.com/mr-canoehead/vpn_client_gateway/wiki/PIA-Next-Generation-Network)
  + [Configuring the Pi as a WiFi access point](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Configuring-the-Pi-as-a-WiFi-Access-Point)
  + [Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker)
  + [IPv6 DNS & traffic leaks](https://github.com/mr-canoehead/vpn_client_gateway/wiki/IPv6-DNS-&-traffic-leaks)
