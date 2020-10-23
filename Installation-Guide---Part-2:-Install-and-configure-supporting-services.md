@@ -109,7 +109,7 @@ The file contents should be as follows:
 client
 dev tun0
 proto udp
-remote us-west.privateinternetaccess.com 1198
+remote us-siliconvalley.privacy.network 1198
 resolv-retry infinite
 keepalive 10 60
 nobind
