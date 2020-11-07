@@ -63,14 +63,6 @@ static domain_name_servers=1.1.1.1 1.0.0.1
 
 <i>*Note: modify the settings to match your network. You should use your VPN provider's DNS servers for the domain_name_servers setting.</i>
 
-Reboot the Pi:
-
-<code>sudo reboot</code>
-
-After the Pi has rebooted, verify that the static IP address is being used.
-
-<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.</i>
-
 <h2>Update Raspbian</h2>
 Run the following commands to update the Raspbian OS and supporting software to the latest release:
 
@@ -81,9 +73,12 @@ Run the following commands to update the Raspbian OS and supporting software to 
 The upgrade operation may take several minutes to complete
 
 <h2>Reboot the server</h2>
-Occasionally the upgrade process will install a new kernel; reboot after the upgrade is complete to ensure that your server is running the latest kernel:
 
-`sudo reboot`
+<code>sudo reboot</code>
+
+After the Pi has rebooted, verify that the static IP address is being used.
+
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: remember to reserve the Pi's IP address in your home network router to prevent conflicts.</i>
 
 <hr>
 
