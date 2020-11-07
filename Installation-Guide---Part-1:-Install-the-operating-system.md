@@ -80,6 +80,11 @@ Run the following commands to update the Raspbian OS and supporting software to 
 
 The upgrade operation may take several minutes to complete
 
+<h2>Reboot the server</h2>
+Occasionally the upgrade process will install a new kernel; reboot after the upgrade is complete to ensure that your server is running the latest kernel:
+
+`sudo reboot`
+
 <hr>
 
 [Proceed to Part 2: Install and configure supporting services](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services)
