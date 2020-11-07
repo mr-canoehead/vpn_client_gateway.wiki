@@ -22,6 +22,35 @@ Change the `remote` server to one of the new servers listed in `/opt/vpncgw/vpns
 
 `remote us-siliconvalley.privacy.network 1198`
 
+Add the following three lines to the client configuration:
+```
+script-security 2
+up "/etc/openvpn/client/change_dns.sh up"
+down "/etc/openvpn/client/change_dns.sh down"
+```
+
+Copy the DNS update script:
+
+`sudo cp vpn_client_gateway/application/scripts/change_dns.sh /etc/openvpn/client/change_dns.sh`
+
+Create a resolver config file for dnsmasq.
+
+`sudo nano /etc/dnsmasq-resolv.conf`
+
+The contents should be:
+```
+nameserver 1.1.1.1
+nameserver 1.0.0.1
+```
+
+Edit /etc/dnsmasq.conf:
+
+`sudo nano /etc/dnsmasq.conf`
+
+Uncomment the `resolv-file` setting, change it to:
+
+`resolv-file=/etc/dnsmasq-resolv.conf`
+
 ### Reboot the server
 
 `sudo reboot`
