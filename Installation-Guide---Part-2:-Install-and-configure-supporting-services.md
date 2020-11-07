@@ -1,5 +1,15 @@
 Now that the base OS is installed, we will install and configure the supporting services needed for this project. These services include a DNS forwarder, openvpn, and logrotate.
 
+<h2>Download the project files</h2>
+
+Install `git`:
+
+`sudo apt install -y git`
+
+Clone the project repository; this will download the project files to your local system:
+
+`git clone https://github.com/mr-canoehead/vpn_client_gateway.git`
+
 <h2>Install the DNS forwarder</h2>
 <details><summary><i>Click for Pi-hole instructions (ignore for normal installations)</i></summary>
 <p>
@@ -20,11 +30,21 @@ The DNS forwarder will accept DNS requests from clients and forward them to real
 
 `sudo apt install -y dnsmasq`
 
+Create a resolver config file for dnsmasq.
+
+`sudo nano /etc/dnsmasq-resolv.conf`
+
+The contents should be:
+```
+nameserver 1.1.1.1
+nameserver 1.0.0.1
+```
+
 Edit /etc/dnsmasq.conf:
 
 `sudo nano /etc/dnsmasq.conf`
 
-Uncomment the 'domain-needed' and 'bogus-priv' settings:
+Uncomment the `domain-needed` and `bogus-priv` settings:
 
 ```
 # Never forward plain names (without a dot or domain part)
@@ -42,7 +62,13 @@ Uncomment the ‘interface’ setting, set it to the name of your gateway interf
 interface=eth0
 ```
 
-Save the file. To pick up the changes, restart the dnsmasq service:
+Uncomment the `resolv-file` setting, change it to:
+
+`resolv-file=/etc/dnsmasq-resolv.conf`
+
+Save the file.
+
+Restart the dnsmasq service to apply these changes:
 
 `sudo service dnsmasq restart`
 
@@ -64,7 +90,6 @@ The status monitor script uses the `dig` command to test DNS queries, `dig` is i
 
 <h2>Install openvpn</h2>
 For this project, we'll use <b>openvpn</b> to provide virtual private network connections. This guide assumes the use of the Private Internet Access VPN service. If you are using the PureVPN, Newshosting VPN, or NordVPN service, please refer to the notes in the following page:
-
 
 https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers
 
@@ -128,11 +153,19 @@ reneg-sec 0
 crl-verify crl.rsa.2048.pem
 ca ca.rsa.2048.crt
 management 0.0.0.0 7505
+script-security 2
+up "/etc/openvpn/client/change_dns.sh up"
+down "/etc/openvpn/client/change_dns.sh down"
 ```
 
 Change ownership of the openvpn configuration file:
 
 `sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
+
+Copy the DNS update script:
+
+`sudo cp vpn_client_gateway/application/scripts/change_dns.sh /etc/openvpn/client/change_dns.sh`
+
 
 Enable the openvpn service so that it will start using our configuration file:
 
@@ -184,13 +217,7 @@ maxage 4
 ```
 <h2>Configure iptables</h2>
 
-The firewall used by Raspbian is configured using <b>iptables</b>. It allows or blocks connections based on a set of rules. In order to allow the forwarding, http, and dns connections needed for this project we'll start with a working set of iptables rules. A script to load these rules is included with the project files. If you haven't already downloaded the VPN Client Gateway project files to your Pi, do so now:
-
-<code>wget https://github.com/mr-canoehead/vpn_client_gateway/archive/master.zip</code>
-
-Extract the files:
-
-<code>unzip master.zip</code>
+The firewall used by Raspbian is configured using <b>iptables</b>. It allows or blocks connections based on a set of rules. In order to allow the forwarding, http, and dns connections needed for this project we'll start with a working set of iptables rules. A script to load these rules is included with the project files.
 
 The firewall configuration script uses the <b>iptables-persistent</b> utility to save the firewall rules so that they persist across reboots.
 
@@ -201,9 +228,9 @@ Install iptables-persistent:
 During the installation, the program will prompt you to save the current iptables rules (ipV4 and ipV6).
 Acknowledge both prompts. The iptables rules are now saved and will be re-loaded at boot time.
 
-Run the firewall configuration script to load the iptables rules. You'll find the script in the folder vpn_client_gateway-master/fw:
+Run the firewall configuration script to load the iptables rules. You'll find the script in the folder vpn_client_gateway/fw:
 
-`vpn_client_gateway-master/fw/fw-config`
+`vpn_client_gateway/fw/fw-config`
 
 <img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: the firewall rules include a 'killswitch' that blocks network traffic if the VPN connection drops. If your VPN connection is not working when you load the firewall rules, your Pi won't be able to connect to the internet. Please refer to the [Kill Switch feature](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Kill-Switch-feature) page for additional information.</i>
 
