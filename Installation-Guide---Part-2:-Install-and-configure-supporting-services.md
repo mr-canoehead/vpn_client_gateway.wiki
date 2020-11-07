@@ -166,6 +166,7 @@ Copy the DNS update script:
 
 `sudo cp vpn_client_gateway/application/scripts/change_dns.sh /etc/openvpn/client/change_dns.sh`
 
+<img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: if you are not using Private Internet Access as your VPN service provider you'll need to modify the DNS update script which uses PIA DNS servers by default; modify the IP addresses to match your VPN service provider's nameserver addresses. </i>
 
 Enable the openvpn service so that it will start using our configuration file:
 
