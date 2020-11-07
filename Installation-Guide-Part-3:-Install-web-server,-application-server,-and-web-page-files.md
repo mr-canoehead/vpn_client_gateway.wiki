@@ -21,11 +21,11 @@ Start the PHP service:
 
 Install the project's web page files:
 
-`sudo cp -R vpn_client_gateway-master/www/* /var/www/html`
+`sudo cp -R vpn_client_gateway/www/* /var/www/html`
 
 Install the combined site configuration file:
 
-`sudo cp vpn_client_gateway-master/config/pihole-vpncgw.conf  /etc/nginx/sites-available`
+`sudo cp vpn_client_gateway/config/pihole-vpncgw.conf  /etc/nginx/sites-available`
 
 Enable the site by creating a link to the configuration file:
 
@@ -57,11 +57,11 @@ Now skip ahead to:
 
 Install the project's web page files:
 
-`sudo cp -R vpn_client_gateway-master/www/* /var/www/html`
+`sudo cp -R vpn_client_gateway/www/* /var/www/html`
 
 Install the nginx site configuration file:
 
-`sudo cp vpn_client_gateway-master/config/vpncgw.conf  /etc/nginx/sites-available`
+`sudo cp vpn_client_gateway/config/vpncgw.conf  /etc/nginx/sites-available`
 
 To enable the website, create a link to the site configuration file:
 
@@ -130,11 +130,11 @@ Change ownership of the directory to www-data:
 
 Install the VPN Client Gateway application files:
 
-`sudo cp -R vpn_client_gateway-master/application/* /opt/vpncgw`
+`sudo cp -R vpn_client_gateway/application/* /opt/vpncgw`
 
 Install the systemd unit file for the VPN Client Gateway application:
 
-`sudo cp vpn_client_gateway-master/config/vpncgw.service /etc/systemd/system`
+`sudo cp vpn_client_gateway/config/vpncgw.service /etc/systemd/system`
 
 Reload the systemd manager config to pick up the change:
 
