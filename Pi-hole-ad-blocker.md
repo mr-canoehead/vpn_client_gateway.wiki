@@ -58,6 +58,53 @@ The VPN Client Gateway uses the site www.geoplugin.net to provide geolocation in
 <i>I have found that Pi-hole seems to 'forget' that www.geoplugin.net is whitelisted after a while, and starts blocking the site again causing the 'Get IP address geolocation' tool to fail. A temporary workaround for this is to remove www.geoplugin.net from the whitelist, then go to the Pi-hole query log and re-add it using the 'Whitelist' button.
 </i>
 
+<h2> Configure the DNS forwarder</h2>
+
+The Pi-hole installation script installs `pihole-FTL`, a fork of the `dnsmasq` DNS forwarder. We need to configure it so that the nameservers it uses are updated when the VPN connects/disconnects:
+
+Create a resolver config file:
+
+`sudo nano /etc/dnsmasq-resolv.conf`
+
+The contents should be:
+```
+nameserver 1.1.1.1
+nameserver 1.0.0.1
+```
+
+Edit the `pihole-FTL` configuration file:
+
+`sudo nano /etc/dnsmasq.d/01-pihole.conf`
+
+Comment out the `no-resolv` setting, the line should be:
+
+`#no-resolv`
+
+Add a `resolv-file` setting that points to the resolver config file created previously:
+
+`resolv-file=/etc/dnsmasq-resolv.conf`
+
+Comment out all lines containing `"server="`, e.g.:
+```
+#server=1.1.1.1
+#server=1.0.0.1
+```
+This forces `pihole-FTL` to use the nameservers listed in the resolver config file.
+
+Restart the `pihole-FTL` service:
+
+`sudo systemctl restart pihole-FTL.service`
+
+<h2>Download the project files</h2>
+
+Install `git`:
+
+`sudo apt install -y git`
+
+Clone the project repository; this will download the project files to your local system:
+
+`git clone https://github.com/mr-canoehead/vpn_client_gateway.git`
+
 <h2>Install the VPN Client Gateway</h2>
 
 Now that Pi-hole is installed, you can proceed with installation of the VPN Client Gateway. Since the Pi-hole install script has already installed <b>pihole-FTL</b> (a <b>dnsmasq</b> replacement) and the <b>dnsutils</b> package, skip ahead to:
