@@ -2,68 +2,81 @@ The standard setup assumes that you are using [Private Internet Access](https://
 
 The following OpenVPN service providers have been tested with the VPN Client Gateway, and their respective configuration files are included with the project:
 
-<h2>Mullvad</h2>
+## ExpressVPN
 
-Configuration files for the [Mullvad VPN](https://www.mullvad.net/) service are included with the project, they can be found in the following folder:
+Configuration files for the [ExpressVPN](https://expressvpn.com/) service are included with the project, they can be found in the following folder:
 
-`application/vpn_providers/mullvad`
+`application/vpn_providers/expressvpn`
 
 To use these files, copy them to the appropriate folders:
 
 ```
-cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
+sudo cp vpnservers.xml /opt/vpncgw/vpnservers.xml
+sudo cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
 ```
 
-Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
+Remember to change the ownership of `vpncgw.conf` so that the scripts can modify the VPN server name you're connecting to:
 
 `sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
 
-Update `/etc/dhcpcd.conf` with Mullvad's public non-logging DNS server. The `domain_name_servers` line should look like this:
+#### Install ExpressVPN certificates and keys
 
-`static domain_name_servers=193.138.219.228`
+A number of certificates and keys are required for connecting to ExpressVPN servers. To download these, log in to your ExpressVPN account and then go to the [Manual setup](https://www.expressvpn.com/setup#manual) page. On that page, look for the following:
 
-Create the file `/etc/openvpn/client/auth.txt`. This file will contain your Mullvad login credentials:
+>4. <b>Optional</b>: If your OpenVPN client requires you to enter certificates and keys separately, you can get them from this <ins>ZIP file</ins>.
+
+Click on the ZIP file link to download it, then copy it to the RPi and extract the archive contents to the folder `/etc/openvpn/client`:
+
+`sudo unzip my_expressvpn_keys.zip -d /etc/openvpn/client/`
+
+Now find your OpenVPN login credentials on the [Manual setup](https://www.expressvpn.com/setup#manual) page, look for 'Username:' and 'Password:'
+
+*Note: These credentials are not your ExpressVPN website login credentials, they are a username/password pair specifically meant for connecting via OpenVPN.*
+
+Create an `auth.txt` file containing your ExpressVPN OpenVPN credentials:
 
 `sudo nano /etc/openvpn/client/auth.txt`
 
-Sample contents:
+example contents:
 ```
-1929892142949189
-abcdefg
+dvw9bi4678gxuny9dhm9
+1rxe07sie0dqj0erg48i
 ```
-The first line is your Mullvad account number, the second line is your password.
 
-You will need to obtain the `mullvad_ca.crt` certificate and `mullvad_crl.pem` certificate revocation list from Mullvad, these files should be copied to `/etc/openvpn/client`. These files are included with the Linux configuration files provided by Mullvad:
+The first line is your ExpressVPN OpenVPN username, the second line is your ExpressVPN OpenVPN password. Ensure that there are no trailing spaces on either line.
 
-go to https://mullvad.net/en/download/config/, enter your Mullvad account number, and choose the following options:
-- Platform: Linux
-- Region: All
-- Port: Default (UDP)
+Make the file read/writeable only by root:
 
-click 'Download', extract the downloaded file and copy `mullvad_ca.crt` and `mullvad_crl.pem` to `/etc/openvpn/client` on the VPN Client Gateway.
+`sudo chmod 600 /etc/openvpn/client/auth.txt`
 
-Restart the openvpn service:
 
-`sudo service openvpn-client@vpncgw restart`
+#### Configure the DNS switcher script
 
-openvpn should connect to Mullvad's VPN server using the credentials you configured in `/etc/openvpn/client/auth.txt`
+When the VPN is connected we want to use ExpressVPN's nameservers to resolve DNS queries. To accomplish this you must modify `/etc/openvpn/client/change_dns.sh` and add ExpressVPN's nameservers.
 
-If you have issues connecting, try running openvpn manually by doing the following:
+Go to the [MediaStreamer](https://www.expressvpn.com/setup#mediastreamer) setup page and look for the server IP addresses, they are labeled `MediaStreamer IP #1` and `MediaStreamer IP #2`
 
-1) change directory to /etc/openvpn/client:
+Copy the DNS switcher script to `/etc/openvpn/client`:
 
-`cd /etc/openvpn/client`
+`sudo cp vpn_client_gateway/application/scripts/change_dns.sh /etc/openvpn/client/`
 
-2) stop the openvpn service
+Now modify the script, adding a line containing the ExpressVPN MediaStreamer IP addresses:
 
-`sudo service openvpn-client@vpncgw stop`
+`sudo nano /etc/openvpn/client/change_dns.sh`
 
-3) run openvpn:
+Comment out any active lines that contain `SERVERS_VPN_CONNECTED=`
 
-`sudo openvpn --config vpncgw.conf`
+Add a line containing the two MediaStreamer IP addresses, e.g.:
 
-openvpn will output a log of its connection sequence, any errors should be displayed.
+`SERVERS_VPN_CONNECTED=(1.2.3.4 1.2.3.5)`
+
+*Note: the IP addresses shown are not real addresses, they are for illustrative purposes only. You must use the MediaStreamer IP addresses shown on the ExpressVPN MediaStreamer setup page.*
+
+Now that the ExpressVPN files are installed and configured restart the RPi:
+
+`sudo reboot`
+
+After rebooting, view the management web page; it should show ExpressVPN servers. The Advanced view shows all available VPN servers.
 
 <h2>PureVPN</h2>
 
