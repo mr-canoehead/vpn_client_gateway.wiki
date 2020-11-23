@@ -260,6 +260,7 @@ The contents should be:
 
 ```
 www-data ALL=(root) NOPASSWD: /usr/sbin/service
+www-data ALL=(root) NOPASSWD: /bin/systemctl
 www-data ALL=(root) NOPASSWD: /usr/bin/tail
 www-data ALL=(root) NOPASSWD: /usr/sbin/update-rc.d
 www-data ALL=(root) NOPASSWD: /sbin/shutdown
