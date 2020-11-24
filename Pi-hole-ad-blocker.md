@@ -20,7 +20,7 @@ Run the script:
 
 `sudo bash basic-install.sh`
 
-Note: be sure to install both the admin web page and `lighttpd`. 
+Note: be sure to install both the web admin interface and `lighttpd`. 
 
 <h2>Change lighttpd server port</h2>
 
