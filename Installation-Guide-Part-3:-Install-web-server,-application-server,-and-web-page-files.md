@@ -155,7 +155,7 @@ The VPN Client Gateway should now be up and running. To access it, point your we
 
 The Pi-hole admin page can be accessed via the server's url, e.g.:
 
-`http://10.1.2.50/admin`
+`http://10.1.2.50/pihole`
 
 <hr>
 </details>
