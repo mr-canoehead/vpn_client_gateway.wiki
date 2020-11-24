@@ -1,6 +1,6 @@
 <h1>Introduction</h1>
 
-[Pi-hole](http://pi-hole.net/) is a network-wide advertisement and tracking blocker which acts as a DNS 'sinkhole'. The following instructions document an installation procedure for running both Pi-hole and the VPN Client Gateway on the same Raspberry Pi. With this configuration the admin web pages for both systems are served by a single instance of the NGINX web server.
+[Pi-hole](http://pi-hole.net/) is a network-wide advertisement and tracking blocker which acts as a DNS 'sinkhole'. The following instructions document an installation procedure for running both Pi-hole and the VPN Client Gateway on the same Raspberry Pi.
 
 <h2>Initial setup</h2>
 The initial setup instructions are the same as for a regular VPN Client Gateway installation. Follow the steps listed in:
@@ -16,20 +16,31 @@ Now that the Pi is up and running with a basic configuration, download the Pi-ho
 
 `wget -O basic-install.sh https://install.pi-hole.net`
 
-Run the script, paying close attention to the installation options called out below:
+Run the script:
 
 `sudo bash basic-install.sh`
-- Do you wish to install the web admin interface?
 
-    Choose 'On (Recommended)'
+Note: be sure to install both the admin web page and `lighttpd`. 
 
-    This will install the files for the Pi-hole admin web page
+<h2>Change lighttpd server port</h2>
 
-- Do you wish to install the web server (lighttpd)?
+The Pi-hole script installs `lighttpd` which will conflict with the `NGINX` web server used with the VPN Client Gateway. To prevent a conflict, change the `lighttpd` server port to `8080`:
 
-    Choose 'Off'
+`sudo nano /etc/lighttpd/lighttpd.conf`
 
-    This will prevent the script from installing the <b>lighttpd</b> web server which would otherwise conflict with the <b>NGINX</b> web server that we'll install later.
+Change the `server.port` setting to `8080`:
+
+`server.port                 = 8080`
+
+Now restart the `lighttpd` service to apply the change:
+
+`sudo systemctl restart lighttpd`
+
+You can now access the Pi-hole admin page on port `8080`, e.g.:
+
+`http://10.1.2.50:8080/admin`
+
+The combined `NGINX` site configuration file that we'll install later includes a proxy that will forward requests for the Pi-hole web page to this URL.
 
 <h2>Fix /var/lib/misc permission issue</h2>
 
@@ -47,16 +58,11 @@ Grant read-write permissions to the directory:
 
 <h2>Add www.geoplugin.net to the Pi-hole whitelist</h2>
 
-The VPN Client Gateway uses the site www.geoplugin.net to provide geolocation information via the management web page. This site is blocked by default when Pi-hole is installed. To unblock the site, add it to the Pi-hole whitelist file:
+The VPN Client Gateway uses the site www.geoplugin.net to provide geolocation information via the management web page. This site is blocked by default when Pi-hole is installed. To unblock the site, add it to the Pi-hole whitelist:
 
-`echo 'www.geoplugin.net' | sudo tee -a /etc/pihole/whitelist.txt > /dev/null`
+`pihole -w www.geoplugin.net`
 
 <img src="https://gist.github.com/mr-canoehead/09fe6f467f0d080862afd8802045e302/raw/43be712d4fef3918db22225f64500251ba387ab3/warn.png" alt="warning" width="30"> <i>Note: if you do not unblock www.geoplugin.net the VPN Client Gateway will still function, but the 'Get IP address geolocation' tool on the management web page will not work.</i>
-
-<b>Update:</b>
-<br>
-<i>I have found that Pi-hole seems to 'forget' that www.geoplugin.net is whitelisted after a while, and starts blocking the site again causing the 'Get IP address geolocation' tool to fail. A temporary workaround for this is to remove www.geoplugin.net from the whitelist, then go to the Pi-hole query log and re-add it using the 'Whitelist' button.
-</i>
 
 <h2> Configure the DNS forwarder</h2>
 
@@ -67,6 +73,7 @@ Create a resolver config file:
 `sudo nano /etc/dnsmasq-resolv.conf`
 
 The contents should be:
+
 ```
 nameserver 1.1.1.1
 nameserver 1.0.0.1
@@ -85,10 +92,12 @@ Add a `resolv-file` setting that points to the resolver config file created prev
 `resolv-file=/etc/dnsmasq-resolv.conf`
 
 Comment out all lines containing `"server="`, e.g.:
+
 ```
 #server=1.1.1.1
 #server=1.0.0.1
 ```
+
 This forces `pihole-FTL` to use the nameservers listed in the resolver config file.
 
 Restart the `pihole-FTL` service:
@@ -107,7 +116,7 @@ Clone the project repository; this will download the project files to your local
 
 <h2>Install the VPN Client Gateway</h2>
 
-Now that Pi-hole is installed, you can proceed with installation of the VPN Client Gateway. Since the Pi-hole install script has already installed <b>pihole-FTL</b> (a <b>dnsmasq</b> replacement) and the <b>dnsutils</b> package, skip ahead to:
+Now that Pi-hole is installed you can proceed with installation of the VPN Client Gateway. Since the Pi-hole install script has already installed <b>pihole-FTL</b> (a <b>dnsmasq</b> replacement) and the <b>dnsutils</b> package, skip ahead to:
 
 [Install openvpn](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-2:-Install-and-configure-supporting-services#install-openvpn)
 
