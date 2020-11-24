@@ -7,18 +7,6 @@ The VPN Client Gateway now uses `nginx` due to its built-in support for WebSocke
 <p>
 <hr>
 
-Install additional modules required for Pi-hole:
-
-`sudo apt-get -y install php7.3-fpm php7.3-zip apache2-utils php7.3-sqlite3`
-
-Enable the PHP service:
-
-`sudo systemctl enable php7.3-fpm`
-
-Start the PHP service:
-
-`sudo service php7.3-fpm start`
-
 Install the project's web page files:
 
 `sudo cp -R vpn_client_gateway/www/* /var/www/html`
@@ -44,6 +32,10 @@ Now test the web server by accessing the following URL in a browser:
 `http://10.1.2.50/index.nginx-debian.html`
 
 Make sure to use the correct IP address for your Raspberry Pi. Your browser should display the <b>'Welcome to nginx!'</b> message.
+
+The combined site configuration file includes a proxy for the Pi-hole web page, e.g.:
+
+`http://10.1.2.50/pihole`
 
 Now skip ahead to:
 
