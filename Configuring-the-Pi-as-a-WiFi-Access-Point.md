@@ -114,6 +114,13 @@ We need to tell hostapd where to find the configuration file:
 
 Find the line `#DAEMON_CONF=""` and replace it with `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
 
+Unmask and enable the `hostapd` service:
+
+```
+sudo systemctl unmask hostapd
+sudo systemctl enable hostapd
+```
+
 
 <h2>Configure dnsmasq</h2>
 
@@ -143,7 +150,7 @@ Check the VPN Client Gateway management web page to verify that VPN is enabled.
 
 Run the firewall configuration script which is included with the project files:
 
-`./vpn_client_gateway-master/fw/fw-config`
+`./vpn_client_gateway/fw/fw-config`
 
 Choose "Configure the firewall rules"
 
