@@ -19,7 +19,7 @@ denyinterfaces wlan0
 interface enxb827eb123456
 static ip_address=10.1.2.50/24	
 static routers=10.1.2.1
-static domain_name_servers=209.222.18.222 209.222.18.218
+static domain_name_servers=10.1.2.1
 ```
 
 <h2>Configure the wireless network interface</h2>
@@ -35,10 +35,10 @@ Add the static IP address, network, etc. as shown in the following example, modi
 ```
 allow-hotplug wlan0
 iface wlan0 inet static
-	address 10.2.2.1
+	address 10.1.3.1
 	netmask 255.255.255.0
-	network 10.2.2.0
-	broadcast 10.2.2.255
+	network 10.1.3.0
+	broadcast 10.1.3.255
 ```
 Now restart dhcpcd:
 
@@ -60,52 +60,21 @@ Create a new hostapd configuration file:
 
 `sudo nano /etc/hostapd/hostapd.conf`
 
-An example configuration file is show below. Be sure to change the passphrase. You can also modify the SSID and channel number if needed:
+An example configuration file is show below. Be sure to change the passphrase. You can also modify the SSID and channel number if needed. Change the country_code setting to match your region:
 
 ```
-# This is the name of the WiFi interface we configured above
+country_code=US
+
+ssid=RPi-vpncgw
+wpa_passphrase=mypassword
+
 interface=wlan0
-
-# Use the nl80211 driver with the brcmfmac driver
-driver=nl80211
-
-# This is the name of the network
-ssid=Pi3-AP
-
-# Use the 2.4GHz band
 hw_mode=g
-
-# Use channel 6
-channel=6
-
-# Enable 802.11n
-ieee80211n=1
-
-# Enable WMM
 wmm_enabled=1
+channel=1
 
-# Enable 40MHz channels with 20ns guard interval
-ht_capab=[HT40][SHORT-GI-20][DSSS_CCK-40]
-
-# Accept all MAC addresses
-macaddr_acl=0
-
-# Use WPA authentication
-auth_algs=1
-
-# Require clients to know the network name
-ignore_broadcast_ssid=0
-
-# Use WPA2
 wpa=2
-
-# Use a pre-shared key
 wpa_key_mgmt=WPA-PSK
-
-# The network passphrase
-wpa_passphrase=raspberry
-
-# Use AES, instead of TKIP
 rsn_pairwise=CCMP
 ```
 We need to tell hostapd where to find the configuration file:
@@ -133,7 +102,7 @@ The contents should be:
 ```
 interface=wlan0
 no-dhcp-interface=eth0
-dhcp-range=10.2.2.50,10.2.2.100,12h
+dhcp-range=10.1.3.100,10.1.3.150,24h
 ```
 
 * Note that your ethernet interface may not be named 'eth0' if "Predictable Network Interface Names" is enabled on your Pi.
@@ -164,6 +133,6 @@ The next question is about local network access from the Raspberry Pi to your LA
 
 After reviewing the firewall rule script, run it to update the iptables rules.
 
-You should now be able to connect to the new wireless network ("Pi3-AP" in our example) using the passphrase configured in /etc/hostapd/hostapd.conf
+You should now be able to connect to the new wireless network ("RPi-vpncgw" in our example) using the passphrase configured in /etc/hostapd/hostapd.conf
 
 Traffic will now be forwarded from WiFi clients through the VPN tunnel. If you disable VPN via the management web page, traffic from WiFi clients will be forwarded via your normal internet connection instead.
