@@ -11,5 +11,7 @@ On my network I have blocked Internet access for my smartphone and Chromecast; t
 This is the simplest method I have tried, but it affects all devices on the network and requires admin access to the main network router.
 
 #### Dedicated WiFi network
-Setting up a dedicated WiFi network on the VPN Client Gateway is fairly straightforward, instructions for accomplishing this are included in the project Wiki. Internet traffic for all client devices connected to the dedicated WiFi network is routed through the VPN Client Gateway. This may be the best option if you do not have admin access to the main network router.
+Setting up a dedicated WiFi network on the VPN Client Gateway is fairly straightforward, instructions for accomplishing this are included in the project Wiki: [Configuring the Pi as a WiFi Access Point](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Configuring-the-Pi-as-a-WiFi-Access-Point)
+
+Internet traffic for all client devices connected to the dedicated WiFi network is routed through the VPN Client Gateway. This may be the best option if you do not have admin access to the main network router.
 
