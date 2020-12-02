@@ -78,39 +78,39 @@ The VPN Client Gateway application is a Python Flask app that is served by Gunic
 
 Install the Python package installation tool:
 
-`sudo apt install -y python-pip`
+`sudo apt install -y python3-pip`
 
 Install the system monitoring package:
 
-`sudo pip install psutil`
+`sudo pip3 install psutil`
 
 Install the pathlib package:
 
-`sudo pip install pathlib`
+`sudo pip3 install pathlib`
 
 Install the speedtest package:
 
-`sudo pip install speedtest-cli`
+`sudo pip3 install speedtest-cli`
 
 Install the `lxml` XML toolkit:
 
-`sudo apt install -y libxml2-dev libxslt-dev python-dev python-lxml`
+`sudo apt install -y python3-lxml`
 
 Install the Gunicorn 'Green Unicorn' WSGI HTTP server:
 
-`sudo apt install -y gunicorn`
+`sudo apt install -y gunicorn3`
 
 Install async workers for Gunicorn:
 
-`sudo pip install eventlet`
+`sudo pip3 install eventlet`
 
 Install Flask, a Python microframework:
 
-`sudo pip install Flask`
+`sudo pip3 install Flask`
 
 Install SocketIO:
 
-`sudo pip install flask-socketio`
+`sudo pip3 install flask-socketio`
 
 Create the application directory:
 
