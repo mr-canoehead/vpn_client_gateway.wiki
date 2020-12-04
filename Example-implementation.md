@@ -1,5 +1,3 @@
-## VPN Client Gateway example implementation
-
 This diagram shows an example implementation of the VPN Client Gateway. The configuration includes Pi-hole for blocking ads and trackers. The Raspberry Pi is also configured as a WiFi access point. Internet traffic for all devices connected its WiFi network is sent via the VPN tunnel.
 
 Descriptions of the various components are included following the diagram.
