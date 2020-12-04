@@ -10,6 +10,8 @@ After a recent router upgrade I decided to port the solution to the Raspberry Pi
 
 Using this guide and the associated files you can set up your own VPN client gateway running on a Raspberry Pi.
 
+Refer to the [Example implementation](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Example-implementation) page to see a diagram of how the VPN Client Gateway can be implemented in a home network.
+
 Note: to date this solution has been tested with the following VPN providers:
  - Private Internet Access
  - ExpressVPN
