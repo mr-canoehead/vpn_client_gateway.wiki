@@ -13,7 +13,7 @@ Descriptions of the various components are included following the diagram.
 ### Raspberry Pi 4B (RPi)
 
 The RPi has the VPN Client Gateway and Pi-hole systems installed. It is also configured as a WiFi access point. Its Ethernet LAN connection is configured with a static IP, and it communicates via the main router.
-Its DNS setting changes depending on whether the VPN is enabled or disabled; when the VPN is enabled its DNS is set to the private DNS servers of the VPN provider. When the VPN is disabled (via the management web page) its DNS is set to a public DNS provider (e.g. Cloudflare or Google) or it is set to the main router’s IP address.
+Its DNS setting changes depending on whether the VPN is enabled or disabled; when the VPN is enabled its DNS is set to the private DNS servers of the VPN provider. When the VPN is disabled (via the management web page) its DNS is set to a public DNS provider (e.g. Cloudflare or Google).
 
 The RPi hosts a WiFi network (SSID: “RPi-vpncgw”), all Internet traffic on that WiFi network flows via the VPN tunnel when the VPN is enabled. If the VPN is disabled via the management web page Internet traffic for the WiFi network is sent via the main router.
 
