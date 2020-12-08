@@ -24,7 +24,6 @@ Additional information:
 + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
 + [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers)
 + [VPN Client Gateway status monitor](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Client-Gateway-status-monitor)
-+ [OSMC Installation Notes](https://github.com/mr-canoehead/vpn_client_gateway/wiki/OSMC-installation-notes)
 + [SOCKS Proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
 
 <hr>
