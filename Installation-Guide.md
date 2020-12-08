@@ -14,17 +14,19 @@ The installation guide is divided into the following four parts:
 + [Part 4: Test the VPN Client Gateway](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide---Part-4:-Test-the-VPN-Client-Gateway)
 
 Additional information:
-+ [Configuring the Pi as a WiFi access point](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Configuring-the-Pi-as-a-WiFi-Access-Point)
-+ [Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker)
-+ [Kill Switch feature](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Kill-Switch-feature)
-+ [Port forwarding](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Port-forwarding)
-+ [IPv6 DNS & traffic leaks](https://github.com/mr-canoehead/vpn_client_gateway/wiki/IPv6-DNS-&-traffic-leaks)
-+ [Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules)
-+ [Configuring the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
-+ [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
-+ [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers)
-+ [VPN Client Gateway status monitor](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Client-Gateway-status-monitor)
-+ [SOCKS Proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
+ + [Example implementation](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Example-implementation)
+ + [PIA Next Generation Network](https://github.com/mr-canoehead/vpn_client_gateway/wiki/PIA-Next-Generation-Network)
+ + [Configuring the Pi as a WiFi access point](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Configuring-the-Pi-as-a-WiFi-Access-Point)
+ + [Pi-hole ad blocker](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Pi-hole-ad-blocker)
+ + [IPv6 DNS & traffic leaks](https://github.com/mr-canoehead/vpn_client_gateway/wiki/IPv6-DNS-&-traffic-leaks)
+ + [Kill Switch feature](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Kill-Switch-feature)
+ + [Port forwarding](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Port-forwarding)
+ + [Modifying iptables rules](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-iptables-rules)
+ + [Configuring the list of VPN servers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Modifying-the-list-of-VPN-servers)
+ + [Disabling VPN](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Disabling-VPN)
+ + [VPN Providers](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Providers)
+ + [VPN Client Gateway status monitor](https://github.com/mr-canoehead/vpn_client_gateway/wiki/VPN-Client-Gateway-status-monitor)
+ + [SOCKS Proxy](https://github.com/mr-canoehead/vpn_client_gateway/wiki/SOCKS-proxy)
 
 <hr>
 
