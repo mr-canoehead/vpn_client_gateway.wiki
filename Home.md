@@ -17,7 +17,7 @@ Note: to date this solution has been tested with the following VPN providers:
  - ExpressVPN
  - Mullvad
  - PureVPN
- - Newshosting
+ - PrivadoVPN
  - NordVPN
 
 It could be modified to work with other providers supporting openvpn service, but that is beyond the scope of this guide.
@@ -25,7 +25,7 @@ It could be modified to work with other providers supporting openvpn service, bu
 ## Requirements
 
 + Raspberry Pi model B, B+, 2B, 3B, 3B+, or 4B
-+ VPN account (Private Internet Access, ExpressVPN, Mullvad, PureVPN, Newshosting VPN, or NordVPN)
++ VPN account (Private Internet Access, ExpressVPN, Mullvad, PureVPN, PrivadoVPN, or NordVPN)
 + 8GB (suggested minimum) SD card
 + Raspberry Pi OS Lite operating system image
 + USB keyboard
