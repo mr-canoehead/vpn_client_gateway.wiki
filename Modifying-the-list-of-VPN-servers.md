@@ -1,4 +1,4 @@
-The VPN Gateway Management web page builds the table of available servers dynamically. The list of servers is read from the XML configuration file `/var/www/html/vpnmgmt/vpnservers.xml`
+The VPN Gateway Management web page builds the table of available servers dynamically. The list of servers is read from the XML configuration file `/opt/vpncgw/vpnservers.xml`
 
 The section \<basicvpnservers\> contains the list of VPN servers that will be shown on the Basic view of the management web page.
 
