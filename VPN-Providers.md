@@ -78,6 +78,69 @@ Now that the ExpressVPN files are installed and configured restart the RPi:
 
 After rebooting, view the management web page; it should show ExpressVPN servers. The Advanced view shows all available VPN servers.
 
+<h2>Surfshark</h2>
+
+Configuration files for the [Surfshark](https://www.surfshark.com) service are included with the project, they can be found in the following folder:
+
+`application/vpn_providers/surfshark`
+
+To use these files, copy them to the appropriate folders:
+
+```
+sudo cp vpnservers.xml /opt/vpncgw/vpnservers.xml
+sudo cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
+```
+
+Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
+
+`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
+
+To obtain your Surfshark OpenVPN credentials, go to the following web page:
+
+https://my.surfshark.com/vpn/manual-setup/main
+
+Click on the "Credentials tab" (center of the page), this will show your OpenVPN username and password.
+
+Create the file /etc/openvpn/client/auth.txt. This file will contain your Surfshark OpenVPN login
+credentials:
+
+`sudo nano /etc/openvpn/client/auth.txt`
+
+Sample contents:
+```
+acev491395939GA53WF59aK7
+i515cx9jahdLf29GhnVXSiOw
+```
+The first line is your user name, the second line is your password. Ensure that there are no trailing spaces as this will cause authentication to fail.
+
+<h3>Surfshark certificate and key</h3>
+
+To download your Surfshark CA certificate and TLS key, click on the "Files" tab (center of the page). Scroll all the way down to the bottom of the list, under "Other configuration files" click on "CA&TLS certificates". This will download a zip file containing your Surfshark CA certificate and TLS key.
+
+Copy the zip file to your Raspberry Pi and extract it:
+
+`unzip Surfshark_CA\&TLS.zip`
+
+then copy the certificate and key files to `/etc/openvpn/client':
+
+`sudo cp {surfshark_ca.crt,surfshark_tls.key} /etc/openvpn/client`
+
+<h3>Configure the DNS switcher script</h3>
+
+Edit the DNS switcher script:
+
+`sudo nano /etc/openvpn/client/change_dns.sh`
+
+Comment out the active `SERVERS_VPN_CONNECTED=` line and uncomment the Surfshark line for this setting:
+
+SERVERS_VPN_CONNECTED=(162.252.172.57 149.154.159.92)
+
+Now your VPN Client Gateway will use Surfshark's DNS servers for name resolution when the VPN is connected.
+
+<h3>Reboot</h3>
+
+To apply your changes, reboot the RPi. Your VPN tunnel should now be connected to a Surfshark server, and the Basic/Advanced views will show Surfshark server locations.
+
 <h2>PureVPN</h2>
 
 Configuration files for the [PureVPN](https://www.purevpn.com) service are included with the project, they can be found in the following folder:
@@ -110,37 +173,6 @@ The first line is your user name, the second line is your password.
 You will need to obtain the ca.crt certificate and Wdc.key keyfile from PureVPN, these files should be copied to /etc/openvpn/client. These files are included with the Linux configuration files provided by PureVPN:
 
 `wget https://s3-us-west-1.amazonaws.com/heartbleed/linux/linux-files.zip`
-
-<h2>Newshosting</h2>
-
-Patrick Gr&uuml;tter has prepared configuration files that work with the [Newshosting](https://www.newshosting.com/) VPN service. These are included with the project files in the following folder:
-
-`application/vpn_providers/newshosting`
-
-To use these files, copy them to the appropriate folders:
-
-```
-cp vpnservers.xml /opt/vpncgw/vpnservers.xml
-cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
-```
-
-Remember to change the ownership of vpncgw.conf so that the scripts can modify the VPN server name you're connecting to:
-
-`sudo chown www-data:www-data /etc/openvpn/client/vpncgw.conf`
-
-Create the file /etc/openvpn/client/auth.txt. This file will contain your Newshosting login
-credentials:
-
-`sudo nano /etc/openvpn/client/auth.txt`
-
-Sample contents:
-```
-p8213552
-svpa214S
-```
-The first line is your user name, the second line is your password.
-
-You will need to obtain the vpn.crt certificate from Newshosting, this file should be copied to /etc/openvpn/client/vpn.crt
 
 <h2>NordVPN</h2>
 
