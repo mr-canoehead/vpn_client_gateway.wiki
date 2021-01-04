@@ -141,6 +141,53 @@ Now your VPN Client Gateway will use Surfshark's DNS servers for name resolution
 
 To apply your changes, reboot the RPi. Your VPN tunnel should now be connected to a Surfshark server, and the Basic/Advanced views will show Surfshark server locations.
 
+## PrivadoVPN
+
+Project contributor @Hobbabobba created the configuration files for use with [PrivadoVPN](https://privado.io), they can be found in the following folder:
+
+`application/vpn_providers/privado`
+
+To use these configuration files, copy them to the appropriate directories on your system:
+
+```
+sudo cp vpnservers.xml /opt/vpncgw/vpnservers.xml
+sudo cp vpncgw.conf /etc/openvpn/client/vpncgw.conf
+sudo cp change_dns.sh /etc/openvpn/client/change_dns.sh
+```
+Make the DNS switcher script executable:
+
+`sudo chmod u+x /etc/openvpn/client/change_dns.sh`
+
+Obtain your PrivadoVPN OpenVPN credentials via their support page. Note that these credentials are different from the username/password you use to log in to their website.
+
+Create the file `/etc/openvpn/client/auth.txt`, this file will contain your PrivadoVPN OpenVPN login
+credentials:
+
+`sudo nano /etc/openvpn/client/auth.txt`
+
+Sample contents:
+```
+acev491395939GA53WF59aK7
+i515cx9jahdLf29GhnVXSiOw
+```
+The first line is your user name, the second line is your password. Ensure that there are no trailing spaces as these will cause authentication to fail.
+
+Download and extract the PrivadoVPN configuration files:
+
+```
+wget https://privado.io/apps/ovpn_configs.zip
+unzip ovpn_configs.zip -d ~/openvpn
+```
+Extract the PrivadoVPN CA certificate from one of the `.ovpn` files, e.g.:
+
+```
+~/vpn_client_gateway/application/scripts/extract_ifile.sh --tag=ca --input=~/openvpn/ams-005.ovpn --output=~/openvpn/ca.crt
+sudo cp ~/openvpn/ca.crt /etc/openvpn/client/ca.crt
+```
+#### Reboot
+
+To apply your changes, reboot the RPi. Your VPN tunnel should now be connected to a PrivadoVPN server, and the Basic/Advanced views will show PrivadoVPN server locations.
+
 <h2>PureVPN</h2>
 
 Configuration files for the [PureVPN](https://www.purevpn.com) service are included with the project, they can be found in the following folder:
