@@ -80,7 +80,7 @@ After rebooting, view the management web page; it should show ExpressVPN servers
 
 <h2>Surfshark</h2>
 
-Configuration files for the [Surfshark](https://www.surfshark.com) service are included with the project, they can be found in the following folder:
+Configuration files for the [Surfshark](https://www.surfshark.com) VPN service are included with the project, they can be found in the following folder:
 
 `application/vpn_providers/surfshark`
 
@@ -111,9 +111,9 @@ Sample contents:
 acev491395939GA53WF59aK7
 i515cx9jahdLf29GhnVXSiOw
 ```
-The first line is your user name, the second line is your password. Ensure that there are no trailing spaces as this will cause authentication to fail.
+The first line is your user name, the second line is your password. Ensure that there are no trailing spaces as these will cause authentication to fail.
 
-<h3>Surfshark certificate and key</h3>
+#### Surfshark certificate and key
 
 To download your Surfshark CA certificate and TLS key, click on the "Files" tab (center of the page). Scroll all the way down to the bottom of the list, under "Other configuration files" click on "CA&TLS certificates". This will download a zip file containing your Surfshark CA certificate and TLS key.
 
@@ -125,7 +125,7 @@ then copy the certificate and key files to `/etc/openvpn/client':
 
 `sudo cp {surfshark_ca.crt,surfshark_tls.key} /etc/openvpn/client`
 
-<h3>Configure the DNS switcher script</h3>
+#### Configure the DNS switcher script
 
 Edit the DNS switcher script:
 
@@ -133,11 +133,11 @@ Edit the DNS switcher script:
 
 Comment out the active `SERVERS_VPN_CONNECTED=` line and uncomment the Surfshark line for this setting:
 
-SERVERS_VPN_CONNECTED=(162.252.172.57 149.154.159.92)
+`SERVERS_VPN_CONNECTED=(162.252.172.57 149.154.159.92)`
 
 Now your VPN Client Gateway will use Surfshark's DNS servers for name resolution when the VPN is connected.
 
-<h3>Reboot</h3>
+#### Reboot
 
 To apply your changes, reboot the RPi. Your VPN tunnel should now be connected to a Surfshark server, and the Basic/Advanced views will show Surfshark server locations.
 
