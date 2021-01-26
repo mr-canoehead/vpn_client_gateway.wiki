@@ -4,7 +4,7 @@ Before you get started, make sure you have the following ready:
 + Raspberry Pi B or B+, 2B, 3B, 3B+, or 4B
 + Account with an OpenVPN service provider (Private Internet Access, Mullvad, PureVPN, PrivadoVPN, or NordVPN)
 + 8GB (suggested minimum) SD card
-+ Raspberry Pi OS Lite (2020-12-02) operating system image
++ Raspberry Pi OS Lite (2021-01-11) operating system image
 + USB keyboard + mouse
 
 The installation guide is divided into the following four parts:
