@@ -25,7 +25,7 @@ dhcp-host=12:B8:5D:2A:3B:CD,set:vpngateway
 dhcp-option=tag:vpngateway,option:dns-server,10.1.2.50
 dhcp-option=tag:vpngateway,option:router,10.1.2.50
 ```
-When either device makes a DHCP request the standard DNS and router values are replaced with the IP address of my VPN Client Gateway. Note that when using this method you may need to disable IPv6 on your main network router in order to prevent IPv6 traffic leaks.
+When either device makes a DHCP request the standard DNS and router values are replaced with the IP address of my VPN Client Gateway. To prevent IPv6 leaks for these devices I block their internet access via the admin page on my router; the only way they can access the internet is via the VPN Client Gateway.
 
 <h2>Keeping the Chromecast and casting device in sync</h2>
 The Chromecast and casting device need to be viewing the same media content library. To keep them in sync, use the following procedure when switching VPN servers:
