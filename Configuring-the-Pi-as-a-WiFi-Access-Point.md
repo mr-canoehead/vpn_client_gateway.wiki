@@ -60,7 +60,10 @@ Create a new hostapd configuration file:
 
 `sudo nano /etc/hostapd/hostapd.conf`
 
-An example configuration file is show below. Be sure to change the passphrase. You can also modify the SSID and channel number if needed. Change the country_code setting to match your region:
+An example 2.4GHz configuration file is show below. Be sure to change the passphrase. You can also modify the SSID and channel number if needed. Change the country_code setting to match your region:
+
+
+### Example 2.4GHz hostapd configuration file
 
 ```
 country_code=US
@@ -77,6 +80,40 @@ wpa=2
 wpa_key_mgmt=WPA-PSK
 rsn_pairwise=CCMP
 ```
+### Example 5GHz hostapd configuration file
+
+```
+country_code=US
+ssid=RPi-vpncgw
+interface=wlan0
+driver=nl80211
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+wpa_passphrase=mypassword
+macaddr_acl=0
+hw_mode=a
+wmm_enabled=1
+
+# 802.11n settings
+ieee80211n=1
+require_ht=1
+ht_capab=[MAX-AMSDU-3839][HT40+][SHORT-GI-20][SHORT-GI-40][DSSS_CCK-40]
+
+# 802.11ac settings
+ieee80211ac=1
+require_vht=1
+ieee80211d=1
+ieee80211h=1
+vht_capab=[SHORT-GI-80]
+vht_oper_chwidth=1
+channel=36
+#channel=100
+#channel=149
+```
+
+
+
 We need to tell hostapd where to find the configuration file:
 
 `sudo nano /etc/default/hostapd`
