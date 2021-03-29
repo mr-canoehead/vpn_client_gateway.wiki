@@ -63,7 +63,7 @@ Create a new hostapd configuration file:
 An example 2.4GHz configuration file is show below. Be sure to change the passphrase. You can also modify the SSID and channel number if needed. Change the country_code setting to match your region:
 
 
-### Example 2.4GHz hostapd configuration file
+#### Example 2.4GHz hostapd configuration file
 
 ```
 country_code=US
@@ -80,7 +80,7 @@ wpa=2
 wpa_key_mgmt=WPA-PSK
 rsn_pairwise=CCMP
 ```
-### Example 5GHz hostapd configuration file
+#### Example 5GHz hostapd configuration file
 
 ```
 country_code=US
