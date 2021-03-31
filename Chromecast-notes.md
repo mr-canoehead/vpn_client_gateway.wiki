@@ -13,10 +13,11 @@ The following are some potential workarounds for these issues.
 <h2>Chromecast network settings</h2>
 In order to watch content from other countries we need the Chromecast (and the casting device) to use the VPN Client Gateway as its DNS and router/gateway. Here are a couple of options for accomplishing this:
 <h3>Dedicated wireless network</h3>
+
 You can configure the VPN Client Gateway server as a wireless access point; Internet traffic for any clients connected to this dedicated WiFi network will be routed via the VPN tunnel. Refer to [Configuring the Pi as a WiFi Access Point](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Configuring-the-Pi-as-a-WiFi-Access-Point) for instructions.
 
 <h3>Dnsmasq custom configuration</h3>
-If your main network router is running open source firmware such as DD-WRT or AdvancedTomato, then you can use the <b>Dnsmasq custom configuration</b> setting to override the DNS and router values assigned to your Chromecast and casting device. I have successfully used this method on my network with a Chromecast and an Android phone. An example follows, the two MAC addresses correspond to my Chromecast and my Android smartphone. The IP address 10.1.2.50 is the address of my VPN Client Gateway.
+If your main network router is running open source firmware such as DD-WRT, ASUS Merlin, or AdvancedTomato, then you can use the <b>Dnsmasq custom configuration</b> setting to override the DNS and router values assigned to your Chromecast and casting device. I have successfully used this method on my network with a Chromecast and an Android phone. An example follows, the two MAC addresses correspond to my Chromecast and my Android smartphone. The IP address 10.1.2.50 is the address of my VPN Client Gateway.
 
 Dnsmasq Custom Configuration:
 ```
